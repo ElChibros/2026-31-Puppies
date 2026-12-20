@@ -1,0 +1,3710 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0c0b0d" />
+    <title>Soirée du 31 — Déborah & Julien</title>
+    <meta
+      name="description"
+      content="Soirée du 31 décembre pour Déborah et Julien : un espace élégant regroupant 7 activités à vivre sur papier avec minuteurs intégrés."
+    />
+    <meta property="og:title" content="Soirée du 31 — Déborah & Julien" />
+    <meta
+      property="og:description"
+      content="Soirée du 31 décembre pour Déborah et Julien : un espace élégant regroupant 7 activités à vivre sur papier avec minuteurs intégrés."
+    />
+    <meta property="og:type" content="website" />
+    <style>
+      /* =====================================================================
+         Soirée du 31 — Déborah & Julien
+         Esthétique minimaliste, chic et sereine — 100 % autonome (localStorage)
+         ===================================================================== */
+      :root {
+        --bg: #0c0b0d;
+        --bg-soft: #131216;
+        --bg-hover: #18171c;
+        --bg-field: #16151a;
+        --line: rgba(245, 240, 231, 0.085);
+        --line-strong: rgba(245, 240, 231, 0.16);
+        --line-gold: rgba(216, 185, 124, 0.42);
+        --ink: #f5f0e7;
+        --ink-soft: #b8b0a3;
+        --ink-mute: #7f786d;
+        --gold: #d8b97c;
+        --gold-bright: #e8cca0;
+        --gold-soft: rgba(216, 185, 124, 0.11);
+        --gold-ink: #120e07;
+        --sage: #94bfa4;
+        --sage-soft: rgba(148, 191, 164, 0.11);
+        --rose: #d98a8a;
+        --font-serif: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Didot, Georgia, serif;
+        --font-sans: 'Avenir Next', 'Segoe UI', 'Helvetica Neue', -apple-system, BlinkMacSystemFont, sans-serif;
+        --font-mono: 'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace;
+        --ease: cubic-bezier(0.16, 1, 0.3, 1);
+        --radius: 18px;
+        --radius-sm: 12px;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        color-scheme: dark;
+        background: var(--bg);
+        -webkit-text-size-adjust: 100%;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        min-height: 100dvh;
+        font-family: var(--font-sans);
+        font-size: 15.5px;
+        line-height: 1.55;
+        color: var(--ink);
+        background:
+          radial-gradient(ellipse 80% 50% at 50% -12%, rgba(216, 185, 124, 0.085), transparent 62%),
+          radial-gradient(ellipse 55% 40% at 90% 105%, rgba(216, 185, 124, 0.035), transparent 60%),
+          var(--bg);
+        background-attachment: fixed;
+        letter-spacing: 0.006em;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      button,
+      input,
+      textarea {
+        font: inherit;
+        color: inherit;
+      }
+
+      button {
+        cursor: pointer;
+        background: transparent;
+        border: 0;
+        touch-action: manipulation;
+      }
+
+      button:focus-visible,
+      input:focus-visible,
+      textarea:focus-visible {
+        outline: 2px solid var(--gold-bright);
+        outline-offset: 2px;
+      }
+
+      .tabular {
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* ---------------------------------------------------------------------
+         En-tête discret (une ligne, respiration maximale)
+         --------------------------------------------------------------------- */
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        background: rgba(12, 11, 13, 0.82);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .topbar-inner {
+        max-width: 980px;
+        margin: 0 auto;
+        height: 58px;
+        padding: 0 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .topbar-left {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 0;
+      }
+
+      .brand {
+        font-family: var(--font-serif);
+        font-size: 1.06rem;
+        font-weight: 500;
+        color: var(--ink);
+        letter-spacing: 0.015em;
+        white-space: nowrap;
+        flex-shrink: 0;
+        padding: 8px 0;
+      }
+
+      .back-btn {
+        min-height: 44px;
+        padding: 0 10px 0 2px;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 0.9rem;
+        font-weight: 500;
+        color: var(--ink-soft);
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: color 180ms var(--ease);
+      }
+
+      .back-btn:hover {
+        color: var(--ink);
+      }
+
+      .sound-btn {
+        min-height: 44px;
+        min-width: 44px;
+        padding: 0 10px;
+        border-radius: 999px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        font-size: 0.84rem;
+        color: var(--ink-soft);
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: color 180ms var(--ease), background-color 180ms var(--ease);
+      }
+
+      .sound-btn:hover {
+        color: var(--ink);
+        background: rgba(245, 240, 231, 0.05);
+      }
+
+      .sound-btn.is-muted {
+        color: var(--ink-mute);
+      }
+
+      .sound-text {
+        display: none;
+      }
+
+      .topbar-actions {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-shrink: 0;
+      }
+
+      .fs-btn {
+        min-height: 44px;
+        min-width: 44px;
+        padding: 0 10px;
+        border-radius: 999px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        font-size: 0.84rem;
+        color: var(--ink-soft);
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: color 180ms var(--ease), background-color 180ms var(--ease);
+      }
+
+      .fs-btn:hover {
+        color: var(--ink);
+        background: rgba(245, 240, 231, 0.05);
+      }
+
+      .fs-text {
+        display: none;
+      }
+
+      /* Grille 2 colonnes utilisée en paysage tablette / desktop */
+      .activity-layout {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 16px;
+        align-items: start;
+      }
+
+      .activity-col-main,
+      .activity-col-side {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        min-width: 0;
+      }
+
+      .activity-col-main .panel + .panel,
+      .activity-col-side .panel + .panel {
+        margin-top: 0;
+      }
+
+      .activity-col-side .guide-panel {
+        margin-bottom: 0;
+      }
+
+      /* ---------------------------------------------------------------------
+         Conteneur principal & transitions
+         --------------------------------------------------------------------- */
+      .shell {
+        max-width: 980px;
+        margin: 0 auto;
+        padding: 36px 20px calc(52px + env(safe-area-inset-bottom, 0px));
+      }
+
+      .shell.is-focused {
+        max-width: 720px;
+      }
+
+      .fade-in {
+        animation: appear 260ms var(--ease);
+      }
+
+      @keyframes appear {
+        from {
+          opacity: 0;
+          transform: translateY(8px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* ---------------------------------------------------------------------
+         Accueil — Invitation chic & menu éditorial des 7 activités
+         --------------------------------------------------------------------- */
+      .hero {
+        position: relative;
+        text-align: center;
+        margin: 4px auto 34px;
+        padding: 40px 24px 36px;
+        max-width: 820px;
+        border-radius: 26px;
+        background:
+          radial-gradient(ellipse 75% 70% at 50% 0%, rgba(216, 185, 124, 0.16), transparent 68%),
+          linear-gradient(180deg, rgba(24, 22, 26, 0.94), rgba(14, 13, 17, 0.96));
+        border: 1px solid rgba(216, 185, 124, 0.24);
+        box-shadow:
+          0 28px 60px -30px rgba(0, 0, 0, 0.85),
+          inset 0 1px 0 rgba(245, 240, 231, 0.08);
+        overflow: hidden;
+      }
+
+      .hero::before {
+        content: '';
+        position: absolute;
+        inset: 10px;
+        border-radius: 18px;
+        border: 1px solid rgba(216, 185, 124, 0.1);
+        pointer-events: none;
+      }
+
+      .hero-ornament {
+        width: 148px;
+        height: 28px;
+        margin: 0 auto 14px;
+        display: block;
+        color: var(--gold);
+        opacity: 0.9;
+      }
+
+      .hero-eyebrow {
+        font-size: 0.82rem;
+        color: var(--gold-bright);
+        letter-spacing: 0.14em;
+        margin: 0 0 10px;
+      }
+
+      .hero-title {
+        font-family: var(--font-serif);
+        font-size: clamp(2.65rem, 6.8vw, 4.15rem);
+        font-weight: 500;
+        line-height: 1.04;
+        letter-spacing: -0.015em;
+        margin: 0;
+        background: linear-gradient(180deg, #faf5ec 18%, #e4c58e 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        text-wrap: balance;
+      }
+
+      .hero-couple {
+        font-family: var(--font-serif);
+        font-size: clamp(1.22rem, 2.8vw, 1.52rem);
+        font-weight: 400;
+        color: var(--ink-soft);
+        margin: 10px 0 0;
+        letter-spacing: 0.02em;
+      }
+
+      .hero-couple em {
+        font-style: italic;
+        color: var(--gold-bright);
+        padding: 0 4px;
+      }
+
+      .hero-sub {
+        margin: 14px auto 0;
+        color: var(--ink-soft);
+        font-size: 0.95rem;
+        max-width: 48ch;
+      }
+
+      .hero-progress-wrap {
+        margin: 24px auto 0;
+        max-width: 300px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .hero-progress-bar {
+        height: 3px;
+        border-radius: 99px;
+        background: rgba(245, 240, 231, 0.1);
+        overflow: hidden;
+      }
+
+      .hero-progress-fill {
+        height: 100%;
+        width: 100%;
+        border-radius: 99px;
+        background: linear-gradient(90deg, var(--gold), var(--gold-bright));
+        transform-origin: left center;
+        transition: transform 320ms var(--ease);
+      }
+
+      .hero-progress-text {
+        font-size: 0.8rem;
+        color: var(--ink-mute);
+        letter-spacing: 0.03em;
+      }
+
+      /* Aperçu du matériel général sous le hero */
+      .table-kit {
+        margin: 0 auto 30px;
+        padding: 16px 22px;
+        border-radius: 16px;
+        background: rgba(216, 185, 124, 0.045);
+        border: 1px solid rgba(216, 185, 124, 0.16);
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        text-align: center;
+      }
+
+      .table-kit-title {
+        font-family: var(--font-serif);
+        font-size: 0.98rem;
+        color: var(--gold-bright);
+        margin: 0;
+      }
+
+      .table-kit-list {
+        font-size: 0.87rem;
+        color: var(--ink-soft);
+        margin: 0;
+        line-height: 1.55;
+      }
+
+      .menu-section-head {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin: 0 0 18px;
+      }
+
+      .menu-section-head::before,
+      .menu-section-head::after {
+        content: '';
+        flex: 1;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(216, 185, 124, 0.25), transparent);
+      }
+
+      .menu-section-label {
+        font-family: var(--font-serif);
+        font-size: 0.98rem;
+        color: var(--gold);
+        letter-spacing: 0.04em;
+        white-space: nowrap;
+      }
+
+      .menu-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .activity-card {
+        position: relative;
+        width: 100%;
+        min-height: 148px;
+        padding: 24px 24px 22px;
+        border-radius: 20px;
+        background:
+          radial-gradient(ellipse 90% 80% at 100% 0%, rgba(216, 185, 124, 0.08), transparent 60%),
+          linear-gradient(160deg, #17151a 0%, #111014 100%);
+        border: 1px solid rgba(245, 240, 231, 0.09);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 14px;
+        text-align: left;
+        box-shadow: 0 16px 36px -26px rgba(0, 0, 0, 0.9);
+        transition:
+          border-color 220ms var(--ease),
+          background-color 220ms var(--ease),
+          transform 200ms var(--ease),
+          box-shadow 220ms var(--ease);
+      }
+
+      .activity-card:hover {
+        border-color: rgba(216, 185, 124, 0.45);
+        transform: translateY(-2px);
+        box-shadow:
+          0 22px 44px -26px rgba(0, 0, 0, 0.95),
+          0 0 0 1px rgba(216, 185, 124, 0.14);
+      }
+
+      .activity-card:active {
+        transform: scale(0.992);
+      }
+
+      .activity-card.is-done {
+        border-color: rgba(148, 191, 164, 0.34);
+        background:
+          radial-gradient(ellipse 90% 80% at 100% 0%, rgba(148, 191, 164, 0.075), transparent 60%),
+          linear-gradient(160deg, #141715 0%, #101112 100%);
+      }
+
+      .activity-card-top {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 14px;
+      }
+
+      .activity-emblem {
+        width: 46px;
+        height: 46px;
+        border-radius: 13px;
+        border: 1px solid rgba(216, 185, 124, 0.28);
+        background: rgba(216, 185, 124, 0.07);
+        color: var(--gold-bright);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        transition: border-color 200ms var(--ease), background-color 200ms var(--ease);
+      }
+
+      .activity-card:hover .activity-emblem {
+        border-color: rgba(216, 185, 124, 0.55);
+        background: rgba(216, 185, 124, 0.12);
+      }
+
+      .activity-card.is-done .activity-emblem {
+        border-color: rgba(148, 191, 164, 0.42);
+        background: rgba(148, 191, 164, 0.09);
+        color: var(--sage);
+      }
+
+      .activity-numeral {
+        font-family: var(--font-serif);
+        font-size: 0.92rem;
+        color: var(--gold);
+        letter-spacing: 0.06em;
+        opacity: 0.85;
+      }
+
+      .activity-card.is-done .activity-numeral {
+        color: var(--sage);
+      }
+
+      .activity-body {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        min-width: 0;
+      }
+
+      .activity-name {
+        font-family: var(--font-serif);
+        font-size: 1.38rem;
+        font-weight: 500;
+        line-height: 1.22;
+        color: var(--ink);
+      }
+
+      .activity-desc {
+        font-size: 0.9rem;
+        color: var(--ink-soft);
+        line-height: 1.5;
+      }
+
+      .activity-foot {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px 14px;
+        padding-top: 12px;
+        border-top: 1px solid rgba(245, 240, 231, 0.065);
+        font-size: 0.8rem;
+        color: var(--ink-mute);
+      }
+
+      .activity-card.is-done .activity-foot-state {
+        color: var(--sage);
+      }
+
+      .activity-arrow {
+        color: var(--gold-bright);
+        font-size: 0.86rem;
+        font-weight: 500;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        white-space: nowrap;
+        transition: transform 180ms var(--ease);
+      }
+
+      .activity-card:hover .activity-arrow {
+        transform: translateX(3px);
+      }
+
+      .activity-card.is-done .activity-arrow {
+        color: var(--sage);
+      }
+
+      /* ---------------------------------------------------------------------
+         Encadré Matériel & Déroulé dans chaque activité
+         --------------------------------------------------------------------- */
+      .guide-panel {
+        background:
+          linear-gradient(180deg, rgba(216, 185, 124, 0.055), rgba(19, 18, 22, 0.96));
+        border: 1px solid rgba(216, 185, 124, 0.22);
+        border-radius: var(--radius);
+        padding: 22px;
+        margin-bottom: 18px;
+      }
+
+      .guide-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .guide-heading {
+        font-family: var(--font-serif);
+        font-size: 1.05rem;
+        font-weight: 500;
+        color: var(--gold-bright);
+        margin: 0 0 10px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .guide-list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+        font-size: 0.9rem;
+        color: var(--ink-soft);
+        line-height: 1.48;
+      }
+
+      .guide-list li {
+        display: flex;
+        align-items: baseline;
+        gap: 9px;
+      }
+
+      .guide-dot {
+        color: var(--gold);
+        font-size: 0.78rem;
+        flex-shrink: 0;
+      }
+
+      .guide-step-num {
+        font-family: var(--font-serif);
+        color: var(--gold);
+        font-weight: 600;
+        font-size: 0.92rem;
+        width: 16px;
+        flex-shrink: 0;
+      }
+
+      .guide-tip {
+        margin: 14px 0 0;
+        padding-top: 12px;
+        border-top: 1px solid var(--line);
+        font-size: 0.84rem;
+        color: var(--ink-mute);
+        font-style: italic;
+      }
+
+      .menu-footer {
+        margin-top: 44px;
+        padding-top: 22px;
+        border-top: 1px solid var(--line);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .menu-footer-note {
+        font-size: 0.82rem;
+        color: var(--ink-mute);
+      }
+
+      .text-link {
+        min-height: 44px;
+        padding: 0 10px;
+        font-size: 0.84rem;
+        color: var(--ink-soft);
+        transition: color 180ms var(--ease);
+        white-space: nowrap;
+      }
+
+      .text-link:hover {
+        color: var(--ink);
+      }
+
+      .text-link.danger:hover {
+        color: var(--rose);
+      }
+
+      /* ---------------------------------------------------------------------
+         En-tête d'une activité
+         --------------------------------------------------------------------- */
+      .view-head {
+        text-align: center;
+        margin: 0 auto 30px;
+        max-width: 560px;
+      }
+
+      .view-kicker {
+        font-size: 0.82rem;
+        color: var(--gold);
+        margin: 0 0 8px;
+        letter-spacing: 0.03em;
+      }
+
+      .view-title {
+        font-family: var(--font-serif);
+        font-size: clamp(1.95rem, 5vw, 2.65rem);
+        font-weight: 500;
+        line-height: 1.14;
+        margin: 0;
+        text-wrap: balance;
+      }
+
+      .view-desc {
+        margin: 10px auto 0;
+        font-size: 0.94rem;
+        color: var(--ink-soft);
+      }
+
+      .panel {
+        background: var(--bg-soft);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 26px 22px;
+      }
+
+      .panel + .panel {
+        margin-top: 16px;
+      }
+
+      .panel-title {
+        font-family: var(--font-serif);
+        font-size: 1.18rem;
+        font-weight: 500;
+        margin: 0 0 4px;
+        color: var(--ink);
+      }
+
+      .panel-sub {
+        font-size: 0.86rem;
+        color: var(--ink-soft);
+        margin: 0;
+      }
+
+      /* ---------------------------------------------------------------------
+         Boutons épurés et tactiles (>= 46px)
+         --------------------------------------------------------------------- */
+      .btn {
+        min-height: 48px;
+        padding: 10px 24px;
+        border-radius: 999px;
+        font-size: 0.92rem;
+        font-weight: 500;
+        letter-spacing: 0.01em;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition:
+          background-color 180ms var(--ease),
+          border-color 180ms var(--ease),
+          color 180ms var(--ease),
+          transform 140ms var(--ease);
+      }
+
+      .btn:active:not(:disabled) {
+        transform: scale(0.98);
+      }
+
+      .btn:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+      }
+
+      .btn-gold {
+        background: var(--gold);
+        color: var(--gold-ink);
+        font-weight: 600;
+      }
+
+      .btn-gold:hover:not(:disabled) {
+        background: var(--gold-bright);
+      }
+
+      .btn-outline {
+        border: 1px solid var(--line-strong);
+        color: var(--ink);
+        background: transparent;
+      }
+
+      .btn-outline:hover:not(:disabled) {
+        border-color: var(--line-gold);
+        background: rgba(245, 240, 231, 0.03);
+      }
+
+      .btn-ghost {
+        color: var(--ink-soft);
+        background: transparent;
+      }
+
+      .btn-ghost:hover:not(:disabled) {
+        color: var(--ink);
+        background: rgba(245, 240, 231, 0.045);
+      }
+
+      .btn-sage {
+        border: 1px solid rgba(148, 191, 164, 0.42);
+        background: var(--sage-soft);
+        color: var(--sage);
+      }
+
+      .btn-danger {
+        border: 1px solid rgba(217, 138, 138, 0.4);
+        color: var(--rose);
+      }
+
+      .btn-danger:hover:not(:disabled) {
+        background: rgba(217, 138, 138, 0.12);
+      }
+
+      .btn-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+      }
+
+      /* ---------------------------------------------------------------------
+         Minuteur circulaire majestueux & serein
+         --------------------------------------------------------------------- */
+      .timer-stage {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 22px;
+        text-align: center;
+        padding: 12px 0;
+      }
+
+      .timer-subject {
+        font-family: var(--font-serif);
+        font-size: clamp(1.5rem, 4vw, 2.05rem);
+        font-weight: 500;
+        color: var(--ink);
+        margin: 0;
+        line-height: 1.2;
+      }
+
+      .timer-subject-sub {
+        font-size: 0.85rem;
+        color: var(--gold);
+        margin: 4px 0 0;
+      }
+
+      .ring-box {
+        position: relative;
+        width: 248px;
+        height: 248px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .ring-svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        transform: rotate(-90deg);
+      }
+
+      .ring-track {
+        fill: none;
+        stroke: rgba(245, 240, 231, 0.08);
+        stroke-width: 2.5;
+      }
+
+      .ring-arc {
+        fill: none;
+        stroke: var(--gold);
+        stroke-width: 2.5;
+        stroke-linecap: round;
+        transition: stroke-dashoffset 220ms linear, stroke 260ms var(--ease);
+      }
+
+      .ring-box.is-intermission .ring-arc {
+        stroke: var(--sage);
+      }
+
+      .ring-box.is-done .ring-arc {
+        stroke: var(--sage);
+      }
+
+      .ring-inner {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .ring-time {
+        font-family: var(--font-mono);
+        font-size: 3.1rem;
+        font-weight: 400;
+        letter-spacing: 0.04em;
+        line-height: 1;
+        color: var(--ink);
+      }
+
+      .ring-label {
+        font-size: 0.82rem;
+        color: var(--ink-mute);
+        letter-spacing: 0.03em;
+      }
+
+      .ring-box.is-intermission .ring-label {
+        color: var(--sage);
+        font-weight: 500;
+      }
+
+      /* ---------------------------------------------------------------------
+         Grille des 12 mois (Rétrospective)
+         --------------------------------------------------------------------- */
+      .months-strip {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .month-pill {
+        min-height: 44px;
+        padding: 6px 8px;
+        border-radius: 10px;
+        border: 1px solid var(--line);
+        font-size: 0.83rem;
+        color: var(--ink-mute);
+        transition: border-color 180ms var(--ease), color 180ms var(--ease), background-color 180ms var(--ease);
+      }
+
+      .month-pill:hover {
+        color: var(--ink-soft);
+        border-color: var(--line-strong);
+      }
+
+      .month-pill.is-active {
+        border-color: var(--gold);
+        background: var(--gold-soft);
+        color: var(--gold-bright);
+      }
+
+      .month-pill.is-done:not(.is-active) {
+        color: var(--sage);
+        border-color: rgba(148, 191, 164, 0.28);
+      }
+
+      /* ---------------------------------------------------------------------
+         Contrôles segmentés (Échange de toiles)
+         --------------------------------------------------------------------- */
+      .segmented {
+        display: inline-flex;
+        padding: 4px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: var(--bg-field);
+        gap: 4px;
+      }
+
+      .seg-item {
+        min-height: 40px;
+        padding: 0 18px;
+        border-radius: 999px;
+        font-size: 0.86rem;
+        color: var(--ink-soft);
+        white-space: nowrap;
+        transition: background-color 180ms var(--ease), color 180ms var(--ease);
+      }
+
+      .seg-item.is-active {
+        background: var(--gold-soft);
+        color: var(--gold-bright);
+        font-weight: 500;
+      }
+
+      .rot-dots {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+      }
+
+      .rot-dot {
+        width: 30px;
+        height: 3px;
+        border-radius: 99px;
+        background: rgba(245, 240, 231, 0.12);
+        transition: background-color 240ms var(--ease);
+      }
+
+      .rot-dot.is-done {
+        background: var(--sage);
+      }
+
+      .rot-dot.is-active {
+        background: var(--gold);
+      }
+
+      /* ---------------------------------------------------------------------
+         Check-lists tactiles épurées
+         --------------------------------------------------------------------- */
+      .two-cols {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      .check-group-title {
+        font-family: var(--font-serif);
+        font-size: 1.12rem;
+        font-weight: 500;
+        margin: 0 0 12px;
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .check-group-count {
+        font-family: var(--font-sans);
+        font-size: 0.8rem;
+        color: var(--ink-mute);
+      }
+
+      .check-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-height: 48px;
+        padding: 10px 4px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      /* Contrôles tactiles épurés (remplacent les cases à cocher) */
+      .num-track-row {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .num-track-btn {
+        min-height: 50px;
+        border-radius: 12px;
+        border: 1px solid var(--line-strong);
+        background: var(--bg-field);
+        color: var(--ink-soft);
+        font-family: var(--font-serif);
+        font-size: 1.15rem;
+        font-weight: 500;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition:
+          border-color 180ms var(--ease),
+          background-color 180ms var(--ease),
+          color 180ms var(--ease),
+          transform 120ms var(--ease);
+      }
+
+      .num-track-btn:active {
+        transform: scale(0.96);
+      }
+
+      .num-track-btn:hover {
+        border-color: var(--line-gold);
+        color: var(--ink);
+      }
+
+      .num-track-btn.is-active {
+        border-color: rgba(148, 191, 164, 0.52);
+        background: var(--sage-soft);
+        color: var(--sage);
+      }
+
+      .step-btn-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .step-btn-pair {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+
+      .phase-btn {
+        width: 100%;
+        min-height: 52px;
+        padding: 10px 18px;
+        border-radius: 14px;
+        border: 1px solid var(--line-strong);
+        background: var(--bg-field);
+        color: var(--ink-soft);
+        font-size: 0.92rem;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        text-align: left;
+        transition:
+          border-color 180ms var(--ease),
+          background-color 180ms var(--ease),
+          color 180ms var(--ease),
+          transform 120ms var(--ease);
+      }
+
+      .phase-btn:active {
+        transform: scale(0.99);
+      }
+
+      .phase-btn:hover {
+        border-color: var(--line-gold);
+        color: var(--ink);
+      }
+
+      .phase-btn.is-active {
+        border-color: rgba(148, 191, 164, 0.48);
+        background: var(--sage-soft);
+        color: var(--sage);
+      }
+
+      .phase-btn-state {
+        font-size: 0.8rem;
+        color: var(--ink-mute);
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .phase-btn.is-active .phase-btn-state {
+        color: var(--sage);
+      }
+
+      .inspo-row {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px 18px;
+        padding: 14px 16px;
+        border-radius: 12px;
+        border: 1px solid rgba(216, 185, 124, 0.18);
+        background: rgba(216, 185, 124, 0.045);
+        font-size: 0.86rem;
+        color: var(--ink-soft);
+        margin-bottom: 14px;
+      }
+
+      /* ---------------------------------------------------------------------
+         IX · Le « Et si… » rétroactif (guide 2 manches + tirage catégorie)
+         --------------------------------------------------------------------- */
+      .etsi-rounds-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        margin-bottom: 14px;
+      }
+
+      .etsi-round-btn {
+        min-height: 52px;
+        padding: 8px 12px;
+        border-radius: 12px;
+        border: 1px solid var(--line-strong);
+        background: var(--bg-field);
+        color: var(--ink-soft);
+        text-align: left;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 2px;
+        transition:
+          border-color 180ms var(--ease),
+          background-color 180ms var(--ease),
+          color 180ms var(--ease),
+          transform 120ms var(--ease);
+      }
+
+      .etsi-round-btn:active {
+        transform: scale(0.98);
+      }
+
+      .etsi-round-btn:hover {
+        border-color: var(--line-gold);
+        color: var(--ink);
+      }
+
+      .etsi-round-btn.is-active {
+        border-color: rgba(216, 185, 124, 0.62);
+        background: rgba(216, 185, 124, 0.14);
+        color: var(--gold-bright);
+      }
+
+      .etsi-round-btn.is-done:not(.is-active) {
+        border-color: rgba(148, 191, 164, 0.42);
+        background: var(--sage-soft);
+        color: var(--sage);
+      }
+
+      .etsi-round-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        font-size: 0.88rem;
+        font-weight: 500;
+      }
+
+      .etsi-round-sub {
+        font-size: 0.72rem;
+        color: var(--ink-mute);
+      }
+
+      .etsi-round-btn.is-active .etsi-round-sub {
+        color: rgba(236, 212, 162, 0.8);
+      }
+
+      .etsi-round-btn.is-done:not(.is-active) .etsi-round-sub {
+        color: rgba(148, 191, 164, 0.82);
+      }
+
+      .etsi-draw-bar {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+        align-items: center;
+      }
+
+      @media (min-width: 720px) {
+        .etsi-draw-bar {
+          grid-template-columns: minmax(0, 1fr) auto;
+          gap: 18px;
+        }
+      }
+
+      .etsi-draw-box {
+        padding: 16px 18px;
+        border-radius: 16px;
+        border: 1px solid rgba(216, 185, 124, 0.28);
+        background:
+          radial-gradient(ellipse at top, rgba(216, 185, 124, 0.12), transparent 72%),
+          rgba(255, 255, 255, 0.02);
+        text-align: center;
+        margin-bottom: 14px;
+        min-height: 98px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        transition: border-color 180ms var(--ease), transform 140ms var(--ease);
+      }
+
+      .etsi-draw-box.is-top {
+        margin-bottom: 0;
+        text-align: left;
+        align-items: flex-start;
+        min-height: 82px;
+        padding: 14px 18px;
+      }
+
+      .etsi-draw-box.is-shuffling {
+        border-color: rgba(216, 185, 124, 0.65);
+        transform: scale(0.99);
+      }
+
+      .etsi-draw-kicker {
+        margin: 0;
+        font-size: 0.72rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--gold);
+      }
+
+      .etsi-draw-title {
+        margin: 0;
+        font-family: var(--font-serif);
+        font-size: clamp(1.45rem, 2.5vw, 1.9rem);
+        font-weight: 500;
+        font-style: italic;
+        line-height: 1.15;
+        color: var(--ink);
+      }
+
+      .etsi-draw-hint {
+        margin: 2px 0 0;
+        font-size: 0.85rem;
+        line-height: 1.42;
+        color: var(--ink-soft);
+        max-width: 58ch;
+      }
+
+      .etsi-cats-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 12px;
+        padding-top: 12px;
+        border-top: 1px solid var(--line);
+      }
+
+      .etsi-cat-btn {
+        min-height: 32px;
+        padding: 0 11px;
+        border-radius: 8px;
+        border: 1px solid var(--line-strong);
+        background: var(--bg-field);
+        color: var(--ink-mute);
+        font-size: 0.76rem;
+        font-weight: 500;
+        transition:
+          border-color 160ms var(--ease),
+          background-color 160ms var(--ease),
+          color 160ms var(--ease);
+      }
+
+      .etsi-cat-btn:hover {
+        border-color: var(--line-gold);
+        color: var(--ink-soft);
+      }
+
+      .etsi-cat-btn.is-active {
+        border-color: rgba(216, 185, 124, 0.56);
+        background: rgba(216, 185, 124, 0.14);
+        color: var(--gold-bright);
+      }
+
+      .etsi-cat-btn.is-used:not(.is-active) {
+        opacity: 0.55;
+      }
+
+      /* ---------------------------------------------------------------------
+         Champs minimalistes (Premières fois & notes facultatives)
+         --------------------------------------------------------------------- */
+      .numbered-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 8px 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .numbered-row:last-child {
+        border-bottom: 0;
+      }
+
+      .numbered-idx {
+        font-family: var(--font-serif);
+        font-size: 1.15rem;
+        color: var(--gold);
+        width: 22px;
+        text-align: center;
+        flex-shrink: 0;
+      }
+
+      .line-input {
+        flex: 1;
+        min-width: 0;
+        min-height: 46px;
+        background: transparent;
+        border: 0;
+        color: var(--ink);
+        font-size: 0.96rem;
+        padding: 8px 4px;
+      }
+
+      .line-input::placeholder {
+        color: var(--ink-mute);
+      }
+
+      .line-input:focus {
+        outline: none;
+        box-shadow: inset 0 -1px 0 var(--gold);
+      }
+
+      .line-input.is-done {
+        color: var(--ink-mute);
+        text-decoration: line-through;
+      }
+
+      .quiet-textarea {
+        width: 100%;
+        min-height: 92px;
+        padding: 12px 14px;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--line);
+        background: var(--bg-field);
+        color: var(--ink);
+        font-size: 0.94rem;
+        line-height: 1.5;
+        resize: vertical;
+      }
+
+      .quiet-textarea::placeholder {
+        color: var(--ink-mute);
+      }
+
+      .quiet-textarea:focus {
+        outline: none;
+        border-color: var(--line-gold);
+      }
+
+      /* ---------------------------------------------------------------------
+         Tirage au sort (Bocal des Mercis)
+         --------------------------------------------------------------------- */
+      .draw-spotlight {
+        text-align: center;
+        padding: 20px 14px;
+        margin: 14px 0 18px;
+        border-radius: var(--radius-sm);
+        border: 1px dashed var(--line-gold);
+        background: rgba(216, 185, 124, 0.04);
+      }
+
+      .draw-name {
+        font-family: var(--font-serif);
+        font-size: 1.75rem;
+        font-weight: 500;
+        color: var(--gold-bright);
+        margin: 2px 0 0;
+      }
+
+      .draw-sub {
+        font-size: 0.84rem;
+        color: var(--ink-soft);
+        margin: 0;
+      }
+
+      /* ---------------------------------------------------------------------
+         Pied de vue (validation d'activité)
+         --------------------------------------------------------------------- */
+      .view-foot {
+        margin-top: 28px;
+        padding-top: 20px;
+        border-top: 1px solid var(--line);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      /* ---------------------------------------------------------------------
+         Modale & toast
+         --------------------------------------------------------------------- */
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 60;
+        background: rgba(0, 0, 0, 0.72);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+
+      .modal-backdrop[hidden] {
+        display: none;
+      }
+
+      .modal-box {
+        width: 100%;
+        max-width: 410px;
+        background: var(--bg-soft);
+        border: 1px solid var(--line-strong);
+        border-radius: var(--radius);
+        padding: 26px;
+      }
+
+      .toast-wrap {
+        position: fixed;
+        left: 50%;
+        bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+        transform: translateX(-50%);
+        z-index: 70;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        pointer-events: none;
+        width: min(90vw, 360px);
+      }
+
+      .toast {
+        padding: 12px 18px;
+        border-radius: 999px;
+        background: #1a1920;
+        border: 1px solid var(--line-gold);
+        color: var(--ink);
+        font-size: 0.88rem;
+        text-align: center;
+        animation: appear 220ms var(--ease);
+      }
+
+      @media (min-width: 640px) {
+        .sound-text {
+          display: inline;
+        }
+        .hero {
+          padding: 52px 44px 44px;
+        }
+        .menu-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 16px;
+        }
+        .guide-grid {
+          grid-template-columns: 0.82fr 1.18fr;
+          gap: 28px;
+        }
+        .guide-col + .guide-col {
+          padding-left: 24px;
+          border-left: 1px solid var(--line);
+        }
+        .months-strip {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+        .two-cols {
+          grid-template-columns: 1fr 1fr;
+          gap: 24px;
+        }
+        .panel {
+          padding: 32px 30px;
+        }
+      }
+
+      @media (min-width: 900px) {
+        .shell {
+          padding: 46px 28px 68px;
+        }
+        .months-strip {
+          grid-template-columns: repeat(6, minmax(0, 1fr));
+        }
+      }
+
+      /* =====================================================================
+         Optimisation Xiaomi Pad 5 — 2560 × 1600 px (16:10) paysage
+         (viewport CSS typique : ~1138 × 711 à 1280 × 800 px)
+         ===================================================================== */
+      @media (min-width: 960px) and (orientation: landscape), (min-width: 1120px) {
+        .topbar-inner {
+          max-width: min(95vw, 1260px);
+          height: 50px;
+          padding: 0 24px;
+        }
+
+        .fs-text {
+          display: inline;
+        }
+
+        .shell,
+        .shell.is-focused {
+          max-width: min(95vw, 1260px);
+          padding: 18px 24px 26px;
+        }
+
+        /* Menu principal compact tenant sur un seul écran 16:10 (grille 3 × 3) */
+        .hero {
+          max-width: none;
+          margin: 0 0 10px;
+          padding: 14px 26px 12px;
+          border-radius: 20px;
+          display: grid;
+          grid-template-columns: 1fr auto;
+          align-items: center;
+          gap: 10px 28px;
+          text-align: left;
+        }
+
+        .hero::before {
+          inset: 6px;
+          border-radius: 15px;
+        }
+
+        .hero-brand-col {
+          display: flex;
+          flex-direction: column;
+          gap: 1px;
+          min-width: 0;
+        }
+
+        .hero-ornament {
+          margin: 0 0 4px;
+          width: 104px;
+          height: 16px;
+        }
+
+        .hero-eyebrow {
+          font-size: 0.72rem;
+          margin: 0 0 1px;
+        }
+
+        .hero-title {
+          font-size: clamp(1.95rem, 3vw, 2.45rem);
+          line-height: 1.05;
+        }
+
+        .hero-couple {
+          font-size: 1.08rem;
+          margin: 2px 0 0;
+        }
+
+        .hero-meta-col {
+          display: flex;
+          flex-direction: column;
+          align-items: flex-end;
+          gap: 8px;
+          max-width: 390px;
+          text-align: right;
+        }
+
+        .hero-sub {
+          margin: 0;
+          font-size: 0.85rem;
+          max-width: 38ch;
+        }
+
+        .hero-progress-wrap {
+          margin: 0;
+          width: 230px;
+          max-width: none;
+          align-items: flex-end;
+        }
+
+        .hero-progress-bar {
+          width: 100%;
+        }
+
+        .table-kit {
+          flex-direction: row;
+          align-items: center;
+          justify-content: center;
+          gap: 10px;
+          padding: 7px 18px;
+          margin: 0 0 10px;
+          border-radius: 12px;
+        }
+
+        .table-kit-title {
+          font-size: 0.84rem;
+          white-space: nowrap;
+        }
+
+        .table-kit-title::after {
+          content: ' :';
+          color: var(--ink-mute);
+        }
+
+        .table-kit-list {
+          font-size: 0.8rem;
+        }
+
+        .menu-section-head {
+          margin: 0 0 8px;
+        }
+
+        /* Grille 3 × 3 parfaitement symétrique (I–III / IV–VI / VII–IX) */
+        .menu-grid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 11px;
+        }
+
+        .activity-card {
+          min-height: 124px;
+          padding: 13px 16px 11px;
+          border-radius: 16px;
+          gap: 6px;
+        }
+
+        .activity-emblem {
+          width: 34px;
+          height: 34px;
+          border-radius: 10px;
+        }
+
+        .activity-name {
+          font-size: 1.08rem;
+        }
+
+        .activity-desc {
+          font-size: 0.78rem;
+          line-height: 1.35;
+          display: -webkit-box;
+          -webkit-line-clamp: 2;
+          -webkit-box-orient: vertical;
+          overflow: hidden;
+        }
+
+        .activity-foot {
+          padding-top: 7px;
+          font-size: 0.72rem;
+        }
+
+        .menu-footer {
+          margin-top: 10px;
+          padding-top: 9px;
+        }
+
+        /* Vues d'activités en cockpit 2 colonnes lisible à distance de table */
+        .view-head {
+          max-width: none;
+          margin: 0 0 16px;
+          display: flex;
+          align-items: baseline;
+          justify-content: space-between;
+          gap: 18px;
+          text-align: left;
+          padding-bottom: 12px;
+          border-bottom: 1px solid var(--line);
+        }
+
+        .view-head-main {
+          display: flex;
+          align-items: baseline;
+          gap: 14px;
+          min-width: 0;
+        }
+
+        .view-kicker {
+          margin: 0;
+          white-space: nowrap;
+        }
+
+        .view-title {
+          font-size: clamp(1.7rem, 2.5vw, 2.15rem);
+          white-space: nowrap;
+        }
+
+        .view-desc {
+          margin: 0;
+          font-size: 0.88rem;
+          max-width: 46ch;
+          text-align: right;
+        }
+
+        .activity-layout {
+          grid-template-columns: minmax(360px, 0.92fr) minmax(0, 1.08fr);
+          gap: 20px;
+          align-items: start;
+        }
+
+        .activity-layout.is-guide-left {
+          grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+        }
+
+        .activity-col-main {
+          position: sticky;
+          top: 66px;
+        }
+
+        .panel {
+          padding: 22px 24px;
+        }
+
+        .guide-panel {
+          padding: 18px 20px;
+        }
+
+        .guide-grid {
+          grid-template-columns: 0.82fr 1.18fr;
+          gap: 20px;
+        }
+
+        .guide-col + .guide-col {
+          padding-left: 18px;
+        }
+
+        .guide-list {
+          font-size: 0.86rem;
+          gap: 5px;
+        }
+
+        .guide-tip {
+          margin-top: 11px;
+          padding-top: 9px;
+          font-size: 0.8rem;
+        }
+
+        /* Grand cadran bien lisible posé sur la table */
+        .timer-stage {
+          gap: 16px;
+          padding: 8px 0;
+        }
+
+        .ring-box {
+          width: 268px;
+          height: 268px;
+        }
+
+        .ring-time {
+          font-size: 3.35rem;
+        }
+
+        .months-strip {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          gap: 9px;
+        }
+
+        .month-pill {
+          min-height: 46px;
+          font-size: 0.86rem;
+        }
+
+        .check-item {
+          min-height: 44px;
+          padding: 8px 4px;
+        }
+
+        .view-foot {
+          margin-top: 16px;
+          padding-top: 12px;
+        }
+      }
+
+      /* Optimisation supplémentaire pour très grands écrans / Xiaomi Pad 5 en 1280×800 */
+      @media (min-width: 1180px) and (min-height: 750px) {
+        .activity-card {
+          min-height: 206px;
+        }
+        .ring-box {
+          width: 288px;
+          height: 288px;
+        }
+        .ring-time {
+          font-size: 3.55rem;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="topbar-left" id="topbar-left"></div>
+        <div class="topbar-actions">
+          <button type="button" id="fs-toggle" class="fs-btn" title="Passer en plein écran" hidden>
+            <span id="fs-icon" aria-hidden="true"></span>
+            <span id="fs-text" class="fs-text">Plein écran</span>
+          </button>
+          <button type="button" id="sound-toggle" class="sound-btn" aria-pressed="false" title="Activer ou couper le son">
+            <span id="sound-icon" aria-hidden="true"></span>
+            <span id="sound-text" class="sound-text">Son</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="shell" class="shell">
+      <div id="view"></div>
+    </main>
+
+    <!-- Confirmation de réinitialisation -->
+    <div id="reset-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="reset-title" hidden>
+      <div class="modal-box">
+        <h2 id="reset-title" class="panel-title" style="font-size: 1.35rem; margin-bottom: 8px;">Recommencer la soirée ?</h2>
+        <p class="panel-sub" style="margin-bottom: 22px;">
+          Les activités validées, cases cochées et notes enregistrées seront effacées.
+        </p>
+        <div class="btn-row" style="justify-content: flex-end;">
+          <button type="button" class="btn btn-outline" id="reset-cancel">Annuler</button>
+          <button type="button" class="btn btn-danger" id="reset-confirm">Réinitialiser</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast-wrap" class="toast-wrap" aria-live="polite"></div>
+
+    <script>
+      (() => {
+        'use strict';
+
+        /* ===================================================================
+           Configuration & données par défaut (Déborah & Julien, zéro score)
+           =================================================================== */
+        const STORAGE_KEY = 'soiree_31_julien_deborah_v2';
+        const RING_C = 2 * Math.PI * 116; // r = 116
+        const INTERMISSION_SEC = 4;
+
+        const MONTHS = [
+          'Janvier', 'Février', 'Mars', 'Avril',
+          'Mai', 'Juin', 'Juillet', 'Août',
+          'Septembre', 'Octobre', 'Novembre', 'Décembre'
+        ];
+
+        const ACTIVITIES = [
+          {
+            id: 'retro',
+            numeral: 'I',
+            title: 'Rétrospective dessinée',
+            meta: '12 × 1 min 45',
+            materielCourt: 'Papier & crayons',
+            desc: 'Revivez les douze mois de votre année en dessinant chacun un souvenir express avant de les découvrir ensemble.',
+            icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/><path d="M12 2v1.5M12 20.5V22"/></svg>',
+            prep: [
+              '12 petites feuilles de papier chacun (ou une grande feuille pliée en 12 cases)',
+              'Des stylos, feutres ou crayons de couleur',
+              'De quoi cacher votre dessin le temps du chrono'
+            ],
+            steps: [
+              'Installez-vous face à face : un mois s’affiche à l’écran.',
+              'Lancez le minuteur : vous avez 1 min 45 pour dessiner un moment marquant de ce mois.',
+              'À la sonnerie, 4 secondes de pause permettent de changer de feuille avant que le mois suivant ne démarre.',
+              'À la fin des 12 mois, montrez vos planches en parallèle et devinez ce que l’autre a dessiné.'
+            ],
+            tip: 'Aucune exigence artistique : un croquis rapide ou un symbole drôle fait souvent le meilleur souvenir.'
+          },
+          {
+            id: 'questions',
+            numeral: 'II',
+            title: 'Questions Oui / Non',
+            meta: '5 min · puis échange',
+            materielCourt: 'Papier & stylos',
+            desc: 'Un tête-à-tête complice de cinq questions fermées que chacun imagine secrètement sur papier pour l’autre.',
+            icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L4 20.5l1.2-4.2A8.5 8.5 0 1 1 21 12z"/><path d="M9.6 9.5a2.4 2.4 0 1 1 3.7 2c-.7.5-1.3.9-1.3 1.8"/><circle cx="12" cy="16.2" r="0.6" fill="currentColor"/></svg>',
+            prep: [
+              'Une feuille de papier chacun',
+              'Un stylo par personne'
+            ],
+            steps: [
+              'Lancez le minuteur de 5 minutes pour réfléchir au calme.',
+              'Écrivez chacun sur votre papier 5 questions auxquelles on ne peut répondre que par « Oui » ou « Non ».',
+              'À tour de rôle, posez une question à l’autre (vous pouvez ensuite commenter librement).',
+              'Touchez le numéro de chaque question posée pour suivre simplement votre avancée.'
+            ],
+            tip: 'Exemples d’esprit : « Est-ce que tu referais exactement ce voyage ? », « As-tu une envie secrète pour l’an prochain ? ».'
+          },
+          {
+            id: 'objectifsPerso',
+            numeral: 'III',
+            title: 'Objectifs personnels',
+            meta: '5 min · mise en commun',
+            materielCourt: 'Papier & stylos',
+            desc: 'Écrire chacun de son côté ses envies personnelles pour l’année nouvelle, puis les partager.',
+            icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="16.2 7.8 14 14 7.8 16.2 10 10 16.2 7.8"/></svg>',
+            prep: [
+              'Une feuille de papier chacun (ou un carnet)',
+              'Un stylo par personne'
+            ],
+            steps: [
+              'Lancez les 5 minutes de réflexion personnelle en silence ou avec une musique douce.',
+              'Écrivez sur votre feuille 2 ou 3 objectifs personnels concrets pour l’année qui arrive.',
+              'À la fin du chrono, partagez vos choix à tour de rôle et expliquez pourquoi ils vous tiennent à cœur.',
+              'Touchez chaque étape ci-contre au fil de la mise en commun.'
+            ],
+            tip: 'Privilégiez peu d’objectifs, mais concrets et motivants, plutôt qu’une longue liste de résolutions.'
+          },
+          {
+            id: 'objectifsCouple',
+            numeral: 'IV',
+            title: 'Objectifs de couple',
+            meta: '5 min · mise en commun',
+            materielCourt: 'Papier & stylos',
+            desc: 'Imaginer vos envies et projets à deux pour l’année qui vient, puis choisir ce qui vous inspire le plus.',
+            icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7-4.6-8.8-8.7C1.7 8.4 3.8 5 7.2 5c2 0 3.6 1.1 4.8 2.8C13.2 6.1 14.8 5 16.8 5c3.4 0 5.5 3.4 4 6.8C19 15.9 12 20.5 12 20.5z"/></svg>',
+            prep: [
+              'Une feuille de papier chacun (plus une feuille commune si vous voulez regrouper vos choix)',
+              'Un stylo par personne'
+            ],
+            steps: [
+              'Lancez les 5 minutes de réflexion chacun de votre côté.',
+              'Notez sur votre papier 2 ou 3 idées pour votre couple (voyage, rituel, projet maison, moment à deux…).',
+              'À la fin du chrono, mettez en commun et expliquez chacun ce qui vous fait le plus envie.',
+              'Gardez vos idées choisies ensemble sur une feuille pour y revenir au fil de l’année.'
+            ],
+            tip: 'Pensez à mêler un grand projet commun et une petite habitude douce à instaurer au quotidien.'
+          },
+          {
+            id: 'mercis',
+            numeral: 'V',
+            title: 'Le bocal des « Mercis »',
+            meta: '5 papiers chacun',
+            materielCourt: '10 petits papiers & un bocal',
+            desc: 'Célébrer les petits gestes, les mots doux et les attentions qui vous ont soutenus tout au long de l’année.',
+            icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8"/><path d="M9 3v3l-3 4v9a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-9l-3-4V3"/><path d="M9 13l2 2 4-4"/></svg>',
+            prep: [
+              '10 petits papiers découpés (5 par personne)',
+              '2 stylos',
+              'Un bocal, un bol ou une coupe pour mélanger les papiers'
+            ],
+            steps: [
+              'Chacun écrit en secret 5 choses précises que l’autre a faites cette année et qui lui ont fait du bien (un geste, une attention, un soutien).',
+              'Pliez vos 5 papiers et glissez-les tous dans le bocal, puis mélangez bien.',
+              'Utilisez le bouton « Tirer le prochain lecteur » pour savoir qui lit le papier suivant à voix haute.',
+              'Prenez le temps de savourer chaque mot jusqu’à ce que les 10 papiers soient lus.'
+            ],
+            tip: 'Plus c’est précis (« le café prêt ce matin de pluie »), plus c’est touchant à relire.'
+          },
+          {
+            id: 'toiles',
+            numeral: 'VI',
+            title: 'Échange de toiles',
+            meta: '2 ou 5 min / rotation',
+            materielCourt: '2 toiles & peinture / feutres',
+            desc: 'Deux créations à quatre mains qui se transforment à chaque sonnerie pour naître vraiment de vous deux.',
+            icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="12" height="12" rx="2"/><rect x="9" y="8" width="12" height="12" rx="2"/><path d="M7 10h4M9 8v4"/></svg>',
+            prep: [
+              '2 toiles blanches (ou 2 feuilles épaisses A3/A4)',
+              'Peinture, pinceaux, eau et essuie-tout (ou pastels / feutres)',
+              'De quoi protéger la table'
+            ],
+            steps: [
+              'Choisissez la durée par tour (2 min pour un rythme vif, 5 min pour poser plus de détails) et le nombre de rotations (3 ou 4).',
+              'Chacun commence une œuvre librement devant soi pendant le premier chrono.',
+              'Dès la sonnerie, échangez vos toiles ! Poursuivez, complétez ou détournez ce que l’autre a commencé.',
+              'Au bout des rotations, vous repartez avec deux œuvres vraiment communes à signer ensemble.'
+            ],
+            tip: 'Osez laisser de la place à l’autre — et évitez de dicter ce qu’il doit faire de votre début de toile.'
+          },
+          {
+            id: 'top3',
+            numeral: 'VII',
+            title: 'Le Top 3 « Incontournables »',
+            meta: '4 min · souvenirs sur papier',
+            materielCourt: 'Papier & stylos',
+            desc: 'Quatre minutes pour noter vos 3 moments forts, 3 fous rires et 3 fiertés, puis comparer ensemble.',
+            icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4L7.5 16.8l.9-5L4.8 8.3l5-.7L12 3z"/><path d="M5 20h14"/></svg>',
+            prep: [
+              'Une feuille de papier chacun pour noter vos 3 tops',
+              'Un stylo par personne',
+              'Optionnel : votre galerie photo sur téléphone pour rafraîchir la mémoire'
+            ],
+            steps: [
+              'Lancez le minuteur de 4 minutes pour écrire chacun sur votre papier : 3 moments préférés, 3 fous rires et 3 fiertés personnelles.',
+              'Prenez la première catégorie et racontez à tour de rôle vos choix à voix haute.',
+              'Touchez Déborah puis Julien au fur et à mesure que chacun partage ses souvenirs.'
+            ],
+            tip: 'C’est souvent l’occasion idéale de découvrir qu’un détail anodin pour vous a énormément compté pour l’autre.'
+          },
+          {
+            id: 'premieres',
+            numeral: 'VIII',
+            title: 'La « Liste des premières fois »',
+            meta: '3 idées chacun · 3 à vivre',
+            materielCourt: 'Papier & stylos',
+            desc: 'Imaginer sur papier trois expériences inédites par personne, puis s’engager à en vivre au moins trois dans l’année.',
+            icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5v4M12 17.5v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2.5 12h4M17.5 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></svg>',
+            prep: [
+              'Une feuille de papier chacun (ou une feuille commune pour regrouper les 6 idées)',
+              'Un stylo par personne',
+              'Un endroit où afficher ou glisser la liste pour la retrouver toute l’année'
+            ],
+            steps: [
+              'Réfléchissez chacun de votre côté : notez sur votre papier 3 choses que ni Déborah ni Julien n’avez jamais faites (un sport, un plat à cuisiner, un lieu proche à visiter…).',
+              'Présentez vos 3 idées chacun pour former votre liste de 6 premières fois.',
+              'Engagez-vous ensemble à en réaliser au moins 3 avant le prochain 31 décembre.'
+            ],
+            tip: 'Mélangez une grande sortie et deux idées toutes simples à réaliser un week-end normal.'
+          },
+          {
+            id: 'etsi',
+            numeral: 'IX',
+            title: 'Le « Et si… » rétroactif',
+            meta: '2 manches · 4 min en parallèle',
+            materielCourt: 'Dessins de la rétrospective',
+            desc: 'Deux manches : tirez une catégorie, imaginez en parallèle pendant 4 min puis racontez à tour de rôle.',
+            icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.2"/><circle cx="18" cy="6" r="2.2"/><circle cx="6" cy="18" r="2.2"/><path d="M6 8.2V15.8"/><path d="M18 8.2c0 4.8-12 3.2-12 7.6"/></svg>',
+            prep: [
+              'Les dessins de la « Rétrospective dessinée » de Déborah et ceux de Julien',
+              'Optionnel : une feuille de papier et un stylo chacun pour noter ses idées pendant les 4 minutes'
+            ],
+            steps: [
+              'Choisissez ou piochez un dessin de la rétrospective pour lancer la manche.',
+              'Appuyez sur « Tirer une catégorie » pour découvrir l’ambiance du scénario.',
+              'Lancez le minuteur de 4 minutes : Déborah et Julien imaginent en parallèle chacun leur version alternative.',
+              'À la fin du chrono, chacun à son tour raconte son scénario à voix haute, puis passez à la manche 2.'
+            ],
+            tip: 'Écrivez juste quelques mots-clés si besoin pendant la réflexion en parallèle : découvrir deux histoires totalement différentes sur le même dessin est le plus drôle.'
+          }
+        ];
+
+        const ETSI_ROUNDS = [
+          { title: 'Manche 1', sub: 'Premier dessin' },
+          { title: 'Manche 2', sub: 'Deuxième dessin' }
+        ];
+
+        const ETSI_CATEGORIES = [
+          {
+            id: 'fun',
+            label: 'Fun',
+            short: 'Fun',
+            hint: 'Tournez le souvenir en version hilarante, absurde ou totalement festive.'
+          },
+          {
+            id: 'catastrophe',
+            label: 'Catastrophe',
+            short: 'Catastrophe',
+            hint: 'Tout déraille en cascade… comment s’en sort-on (plus ou moins) ?'
+          },
+          {
+            id: 'dispute',
+            label: 'Dispute',
+            short: 'Dispute',
+            hint: 'Un désaccord ridicule éclate et fait dévier tout le reste du moment.'
+          },
+          {
+            id: 'sexe',
+            label: 'Sexe',
+            short: 'Sexe',
+            hint: 'Le scénario prend un virage sensuel, coquin ou complètement imprévu.'
+          },
+          {
+            id: 'rencontre',
+            label: 'Rencontre de nouvelles personnes',
+            short: 'Nouvelles rencontres',
+            hint: 'Des inconnus débarquent et transforment toute la suite de l’histoire.'
+          },
+          {
+            id: 'connus',
+            label: 'On croise des gens qu’on connaît',
+            short: 'Visages connus',
+            hint: 'Un ami, un proche ou un voisin surgit au pire — ou au meilleur — moment.'
+          },
+          {
+            id: 'chance',
+            label: 'Coup de chance',
+            short: 'Coup de chance',
+            hint: 'Un hasard incroyable change la donne et rend le moment encore plus fou.'
+          },
+          {
+            id: 'quiproquo',
+            label: 'Quiproquo',
+            short: 'Quiproquo',
+            hint: 'Un énorme malentendu s’installe et personne n’ose le corriger.'
+          },
+          {
+            id: 'impro',
+            label: 'Improvisation totale',
+            short: 'Improvisation',
+            hint: 'Plus de plan ni de repères : tout s’invente à la minute près.'
+          },
+          {
+            id: 'film',
+            label: 'Comme dans un film',
+            short: 'Cinéma',
+            hint: 'Rejouez la scène en grand : dramatique, romantique ou complètement épique.'
+          }
+        ];
+
+        function defaultState() {
+          return {
+            view: 'menu',
+            muted: false,
+            done: {},
+            retro: {
+              monthIndex: 0,
+              completedMonths: []
+            },
+            questions: {
+              deborah: [false, false, false, false, false],
+              julien: [false, false, false, false, false]
+            },
+            objectifsPerso: {
+              shared: { deborah: false, julien: false }
+            },
+            objectifsCouple: {
+              shared: { deborah: false, julien: false, commun: false }
+            },
+            mercis: {
+              drawn: 0,
+              nextReader: null,
+              lastReader: null
+            },
+            toiles: {
+              durationMin: 2,
+              totalRotations: 4,
+              currentRotation: 0
+            },
+            top3: {
+              moments: { deborah: false, julien: false },
+              fousRires: { deborah: false, julien: false },
+              fiertes: { deborah: false, julien: false }
+            },
+            premieres: {
+              deborahReady: false,
+              julienReady: false,
+              engaged: false
+            },
+            etsi: {
+              roundIndex: 0,
+              categoryId: null,
+              completedRounds: [],
+              usedCategories: [],
+              shared: { deborah: false, julien: false }
+            }
+          };
+        }
+
+        function loadState() {
+          const base = defaultState();
+          try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (!raw) return base;
+            const p = JSON.parse(raw);
+            if (!p || typeof p !== 'object') return base;
+            return {
+              ...base,
+              ...p,
+              done: p.done && typeof p.done === 'object' ? p.done : {},
+              retro: {
+                monthIndex: Math.min(11, Math.max(0, Number(p.retro?.monthIndex) || 0)),
+                completedMonths: Array.isArray(p.retro?.completedMonths) ? p.retro.completedMonths : []
+              },
+              questions: {
+                deborah: Array.isArray(p.questions?.deborah) && p.questions.deborah.length === 5 ? p.questions.deborah.map(Boolean) : base.questions.deborah,
+                julien: Array.isArray(p.questions?.julien) && p.questions.julien.length === 5 ? p.questions.julien.map(Boolean) : base.questions.julien
+              },
+              view: p.view === 'objectifs' ? 'menu' : (p.view || 'menu'),
+              objectifsPerso: {
+                shared: { ...base.objectifsPerso.shared, ...(p.objectifsPerso?.shared || {}) }
+              },
+              objectifsCouple: {
+                shared: { ...base.objectifsCouple.shared, ...(p.objectifsCouple?.shared || {}) }
+              },
+              mercis: {
+                drawn: Math.min(10, Math.max(0, Number(p.mercis?.drawn) || 0)),
+                nextReader: p.mercis?.nextReader || null,
+                lastReader: p.mercis?.lastReader || null
+              },
+              toiles: {
+                durationMin: p.toiles?.durationMin === 5 ? 5 : 2,
+                totalRotations: p.toiles?.totalRotations === 3 ? 3 : 4,
+                currentRotation: Math.max(0, Number(p.toiles?.currentRotation) || 0)
+              },
+              top3: {
+                moments: { ...base.top3.moments, ...(p.top3?.moments || {}) },
+                fousRires: { ...base.top3.fousRires, ...(p.top3?.fousRires || {}) },
+                fiertes: { ...base.top3.fiertes, ...(p.top3?.fiertes || {}) }
+              },
+              premieres: {
+                deborahReady: Boolean(p.premieres?.deborahReady),
+                julienReady: Boolean(p.premieres?.julienReady),
+                engaged: Boolean(p.premieres?.engaged)
+              },
+              etsi: {
+                roundIndex: Math.min(1, Math.max(0, Number(p.etsi?.roundIndex) || 0)),
+                categoryId: ETSI_CATEGORIES.some((c) => c.id === p.etsi?.categoryId) ? p.etsi.categoryId : null,
+                completedRounds: Array.isArray(p.etsi?.completedRounds) ? p.etsi.completedRounds.filter((n) => n >= 0 && n <= 1) : [],
+                usedCategories: Array.isArray(p.etsi?.usedCategories) ? p.etsi.usedCategories.filter((id) => ETSI_CATEGORIES.some((c) => c.id === id)) : [],
+                shared: {
+                  deborah: Boolean(p.etsi?.shared?.deborah),
+                  julien: Boolean(p.etsi?.shared?.julien)
+                }
+              }
+            };
+          } catch {
+            return base;
+          }
+        }
+
+        let state = loadState();
+
+        function save() {
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          } catch {
+            // stockage indisponible
+          }
+        }
+
+        /* ===================================================================
+           Son doux (Web Audio API, zéro dépendance)
+           =================================================================== */
+        let audioCtx = null;
+
+        function getAudio() {
+          if (state.muted) return null;
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return null;
+            audioCtx = new Ctx();
+          }
+          if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+          return audioCtx;
+        }
+
+        function tone(freq, offset, dur, vol, type = 'sine') {
+          const ctx = getAudio();
+          if (!ctx) return;
+          const now = ctx.currentTime + offset;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(vol, now + 0.025);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + dur + 0.04);
+        }
+
+        function chimeSoft() {
+          tone(587.33, 0, 1.0, 0.11, 'sine');
+          tone(880.0, 0.18, 1.35, 0.1, 'sine');
+        }
+
+        function chimeFinish() {
+          tone(523.25, 0, 1.0, 0.11, 'triangle');
+          tone(659.25, 0.16, 1.1, 0.1, 'sine');
+          tone(783.99, 0.34, 1.5, 0.12, 'sine');
+        }
+
+        function chimeTick() {
+          tone(920, 0, 0.06, 0.035, 'sine');
+        }
+
+        /* ===================================================================
+           Moteur de minuteur unique (simple, fluide, enchaînements auto)
+           =================================================================== */
+        let timerInterval = null;
+        const timer = {
+          key: null,         // 'retro' | 'questions' | 'objectifs' | 'mercis' | 'toiles'
+          total: 0,
+          remaining: 0,
+          running: false,
+          finished: false,
+          intermission: false
+        };
+
+        function stopInterval() {
+          if (timerInterval !== null) {
+            clearInterval(timerInterval);
+            timerInterval = null;
+          }
+          timer.running = false;
+        }
+
+        function initTimer(key, durationSec) {
+          stopInterval();
+          timer.key = key;
+          timer.total = durationSec;
+          timer.remaining = durationSec;
+          timer.running = false;
+          timer.finished = false;
+          timer.intermission = false;
+        }
+
+        function fmt(sec) {
+          const s = Math.max(0, Math.ceil(sec));
+          return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+        }
+
+        function updateTimerUi() {
+          const box = document.getElementById('active-ring-box');
+          const arc = document.getElementById('active-ring-arc');
+          const digits = document.getElementById('active-ring-time');
+          const label = document.getElementById('active-ring-label');
+          const btn = document.getElementById('timer-toggle-btn');
+
+          if (digits) digits.textContent = fmt(timer.remaining);
+          if (arc) {
+            const ratio = timer.total > 0 ? timer.remaining / timer.total : 0;
+            arc.style.strokeDashoffset = String(RING_C * (1 - ratio));
+          }
+          if (box) {
+            box.classList.toggle('is-intermission', timer.intermission);
+            box.classList.toggle('is-done', timer.finished);
+          }
+          if (label) {
+            if (timer.intermission) {
+              label.textContent = timer.key === 'toiles' ? 'Échangez vos toiles' : 'Mois suivant';
+            } else if (timer.finished) {
+              label.textContent = 'Terminé';
+            } else if (timer.running) {
+              label.textContent = 'En cours';
+            } else if (timer.remaining < timer.total) {
+              label.textContent = 'En pause';
+            } else {
+              label.textContent = 'Prêt';
+            }
+          }
+          if (btn) {
+            if (timer.running) btn.textContent = 'Pause';
+            else if (timer.finished) btn.textContent = 'Recommencer';
+            else if (timer.remaining < timer.total) btn.textContent = 'Reprendre';
+            else btn.textContent = 'Démarrer';
+          }
+        }
+
+        function onTimerComplete() {
+          // Cas 1 : Rétrospective dessinée (enchaînement des 12 mois)
+          if (timer.key === 'retro') {
+            if (timer.intermission) {
+              timer.intermission = false;
+              state.retro.monthIndex += 1;
+              save();
+              timer.total = 105;
+              timer.remaining = 105;
+              renderViewContent();
+              startTicking();
+              return;
+            }
+
+            if (!state.retro.completedMonths.includes(state.retro.monthIndex)) {
+              state.retro.completedMonths.push(state.retro.monthIndex);
+            }
+            if (state.retro.monthIndex < 11) {
+              chimeSoft();
+              timer.intermission = true;
+              timer.total = INTERMISSION_SEC;
+              timer.remaining = INTERMISSION_SEC;
+              save();
+              renderViewContent();
+              startTicking();
+            } else {
+              stopInterval();
+              timer.finished = true;
+              state.done.retro = true;
+              save();
+              chimeFinish();
+              toast('Les 12 mois sont terminés.');
+              renderViewContent();
+            }
+            return;
+          }
+
+          // Cas 2 : Échange de toiles (enchaînement 3 ou 4 rotations)
+          if (timer.key === 'toiles') {
+            const dur = state.toiles.durationMin * 60;
+            if (timer.intermission) {
+              timer.intermission = false;
+              state.toiles.currentRotation += 1;
+              save();
+              timer.total = dur;
+              timer.remaining = dur;
+              renderViewContent();
+              startTicking();
+              return;
+            }
+
+            if (state.toiles.currentRotation + 1 < state.toiles.totalRotations) {
+              chimeSoft();
+              timer.intermission = true;
+              timer.total = INTERMISSION_SEC;
+              timer.remaining = INTERMISSION_SEC;
+              save();
+              toast('Échangez vos toiles !');
+              renderViewContent();
+              startTicking();
+            } else {
+              stopInterval();
+              timer.finished = true;
+              state.done.toiles = true;
+              save();
+              chimeFinish();
+              toast('Vos deux œuvres communes sont terminées.');
+              renderViewContent();
+            }
+            return;
+          }
+
+          // Cas 3 : Minuteur simple
+          stopInterval();
+          timer.finished = true;
+          chimeFinish();
+          if (timer.key === 'questions') toast('Les 5 minutes sont écoulées — à vous de poser vos questions.');
+          else if (timer.key === 'objectifsPerso') toast('Les 5 minutes sont écoulées — place à la mise en commun.');
+          else if (timer.key === 'objectifsCouple') toast('Les 5 minutes sont écoulées — partagez vos idées à deux.');
+          else if (timer.key === 'mercis') toast('Temps écoulé — place au tirage au sort.');
+          else if (timer.key === 'top3') toast('Les 4 minutes sont écoulées — place au partage de vos Tops 3.');
+          else if (timer.key === 'premieres') toast('Temps écoulé — partagez vos 3 idées chacun.');
+          else if (timer.key === 'etsi') toast('Les 4 minutes sont écoulées — chacun raconte son scénario à son tour.');
+          updateTimerUi();
+        }
+
+        function startTicking() {
+          stopInterval();
+          timer.running = true;
+          updateTimerUi();
+          timerInterval = window.setInterval(() => {
+            timer.remaining = Math.max(0, timer.remaining - 1);
+            if (!timer.intermission && timer.remaining > 0 && timer.remaining <= 3) {
+              chimeTick();
+            }
+            if (timer.remaining <= 0) {
+              onTimerComplete();
+              return;
+            }
+            updateTimerUi();
+          }, 1000);
+        }
+
+        function toggleTimer() {
+          getAudio();
+          if (timer.running) {
+            stopInterval();
+            updateTimerUi();
+            return;
+          }
+          if (timer.finished || timer.remaining <= 0) {
+            restartTimer();
+            startTicking();
+            return;
+          }
+          startTicking();
+        }
+
+        function restartTimer() {
+          stopInterval();
+          timer.intermission = false;
+          timer.finished = false;
+          if (timer.key === 'retro') {
+            timer.total = 105;
+            timer.remaining = 105;
+          } else if (timer.key === 'questions' || timer.key === 'objectifsPerso' || timer.key === 'objectifsCouple' || timer.key === 'mercis' || timer.key === 'premieres') {
+            timer.total = 300;
+            timer.remaining = 300;
+          } else if (timer.key === 'top3') {
+            timer.total = 240;
+            timer.remaining = 240;
+          } else if (timer.key === 'toiles') {
+            timer.total = state.toiles.durationMin * 60;
+            timer.remaining = state.toiles.durationMin * 60;
+          } else if (timer.key === 'etsi') {
+            timer.total = 240;
+            timer.remaining = 240;
+          }
+          updateTimerUi();
+        }
+
+        /* ===================================================================
+           Utilitaires UI
+           =================================================================== */
+        function esc(str) {
+          return String(str ?? '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+        }
+
+        function toast(msg) {
+          const wrap = document.getElementById('toast-wrap');
+          const el = document.createElement('div');
+          el.className = 'toast';
+          el.textContent = msg;
+          wrap.appendChild(el);
+          window.setTimeout(() => {
+            el.style.opacity = '0';
+            el.style.transition = 'opacity 200ms ease';
+            window.setTimeout(() => el.remove(), 220);
+          }, 2600);
+        }
+
+        function soundIconSvg(muted) {
+          if (muted) {
+            return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>';
+          }
+          return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>';
+        }
+
+        function ringMarkup(subject, sub) {
+          const ratio = timer.total > 0 ? timer.remaining / timer.total : 0;
+          const offset = RING_C * (1 - ratio);
+          const lbl = timer.intermission
+            ? timer.key === 'toiles' ? 'Échangez vos toiles' : 'Mois suivant'
+            : timer.finished
+              ? 'Terminé'
+              : timer.running
+                ? 'En cours'
+                : timer.remaining < timer.total
+                  ? 'En pause'
+                  : 'Prêt';
+          const btnTxt = timer.running
+            ? 'Pause'
+            : timer.finished
+              ? 'Recommencer'
+              : timer.remaining < timer.total
+                ? 'Reprendre'
+                : 'Démarrer';
+
+          return `
+            <div class="timer-stage">
+              ${
+                subject
+                  ? `<div>
+                      <h2 class="timer-subject">${esc(subject)}</h2>
+                      ${sub ? `<p class="timer-subject-sub">${esc(sub)}</p>` : ''}
+                    </div>`
+                  : ''
+              }
+              <div id="active-ring-box" class="ring-box${timer.intermission ? ' is-intermission' : ''}${timer.finished ? ' is-done' : ''}" role="timer">
+                <svg class="ring-svg" viewBox="0 0 248 248" aria-hidden="true">
+                  <circle class="ring-track" cx="124" cy="124" r="116"></circle>
+                  <circle
+                    id="active-ring-arc"
+                    class="ring-arc"
+                    cx="124"
+                    cy="124"
+                    r="116"
+                    stroke-dasharray="${RING_C}"
+                    stroke-dashoffset="${offset}"
+                  ></circle>
+                </svg>
+                <div class="ring-inner">
+                  <span id="active-ring-time" class="ring-time tabular">${fmt(timer.remaining)}</span>
+                  <span id="active-ring-label" class="ring-label">${lbl}</span>
+                </div>
+              </div>
+              <div class="btn-row">
+                <button type="button" id="timer-toggle-btn" class="btn btn-gold" style="min-width: 152px;">${btnTxt}</button>
+                <button type="button" id="timer-restart-btn" class="btn btn-outline">Restart</button>
+              </div>
+            </div>
+          `;
+        }
+
+        function viewFooter(activityId) {
+          const isDone = Boolean(state.done[activityId]);
+          return `
+            <div class="view-foot">
+              <button type="button" class="btn btn-ghost" data-go="menu">← Menu</button>
+              <button type="button" class="btn ${isDone ? 'btn-sage' : 'btn-outline'}" id="mark-done-btn">
+                ${isDone ? 'Terminé ✓' : 'Marquer comme fait'}
+              </button>
+            </div>
+          `;
+        }
+
+        function guideMarkup(activityId) {
+          const a = ACTIVITIES.find((item) => item.id === activityId);
+          if (!a) return '';
+          return `
+            <div class="guide-panel">
+              <div class="guide-grid">
+                <div class="guide-col">
+                  <h2 class="guide-heading">
+                    <span aria-hidden="true">✦</span>
+                    <span>Matériel à préparer</span>
+                  </h2>
+                  <ul class="guide-list">
+                    ${a.prep.map((p) => `<li><span class="guide-dot" aria-hidden="true">•</span><span>${esc(p)}</span></li>`).join('')}
+                  </ul>
+                </div>
+                <div class="guide-col">
+                  <h2 class="guide-heading">
+                    <span aria-hidden="true">◈</span>
+                    <span>Comment ça se passe</span>
+                  </h2>
+                  <ul class="guide-list">
+                    ${a.steps.map((s, idx) => `<li><span class="guide-step-num">${idx + 1}.</span><span>${esc(s)}</span></li>`).join('')}
+                  </ul>
+                </div>
+              </div>
+              ${a.tip ? `<p class="guide-tip">Astuce : ${esc(a.tip)}</p>` : ''}
+            </div>
+          `;
+        }
+
+        /* ===================================================================
+           Vues
+           =================================================================== */
+        function renderMenu() {
+          const doneCount = ACTIVITIES.filter((a) => state.done[a.id]).length;
+          const pct = doneCount / ACTIVITIES.length;
+          return `
+            <section class="fade-in">
+              <div class="hero">
+                <div class="hero-brand-col">
+                  <svg class="hero-ornament" viewBox="0 0 148 28" fill="none" aria-hidden="true">
+                    <line x1="2" y1="14" x2="54" y2="14" stroke="currentColor" stroke-opacity="0.5" stroke-width="0.9"/>
+                    <circle cx="58" cy="14" r="1.4" fill="currentColor"/>
+                    <path d="M74 2L76.4 10.6L85 13L76.4 15.4L74 24L71.6 15.4L63 13L71.6 10.6L74 2Z" fill="currentColor"/>
+                    <circle cx="90" cy="14" r="1.4" fill="currentColor"/>
+                    <line x1="94" y1="14" x2="146" y2="14" stroke="currentColor" stroke-opacity="0.5" stroke-width="0.9"/>
+                  </svg>
+                  <p class="hero-eyebrow">31 DÉCEMBRE</p>
+                  <h1 class="hero-title">Soirée du 31</h1>
+                  <p class="hero-couple">Déborah <em>&amp;</em> Julien</p>
+                </div>
+                <div class="hero-meta-col">
+                  <p class="hero-sub">Neuf moments choisis pour célébrer l’année écoulée et rêver la suivante. Composez votre soirée dans l’ordre qui vous inspire.</p>
+                  <div class="hero-progress-wrap">
+                    <div class="hero-progress-bar" aria-hidden="true">
+                      <div class="hero-progress-fill" style="transform: scaleX(${pct});"></div>
+                    </div>
+                    <span class="hero-progress-text tabular">${doneCount} / ${ACTIVITIES.length} moments vécus</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="table-kit">
+                <p class="table-kit-title">À garder à portée de main sur la table</p>
+                <p class="table-kit-list">Feuilles &amp; petits papiers découpés · Stylos &amp; feutres · Un bocal ou un bol · 2 toiles &amp; peinture / pinceaux · Deux verres</p>
+              </div>
+
+              <div class="menu-section-head">
+                <span class="menu-section-label">La carte de la soirée</span>
+              </div>
+
+              <div class="menu-grid">
+                ${ACTIVITIES.map((a) => {
+                  const isDone = Boolean(state.done[a.id]);
+                  return `
+                    <button type="button" class="activity-card${isDone ? ' is-done' : ''}" data-go="${a.id}">
+                      <div class="activity-card-top">
+                        <div class="activity-emblem" aria-hidden="true">${a.icon}</div>
+                        <span class="activity-numeral">${a.numeral}</span>
+                      </div>
+                      <div class="activity-body">
+                        <span class="activity-name">${esc(a.title)}</span>
+                        <span class="activity-desc">${esc(a.desc)}</span>
+                      </div>
+                      <div class="activity-foot">
+                        <span class="activity-foot-state">${isDone ? 'Terminé' : `${esc(a.meta)} · ${esc(a.materielCourt)}`}</span>
+                        <span class="activity-arrow">${isDone ? 'Revoir ✓' : 'Ouvrir →'}</span>
+                      </div>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+
+              <footer class="menu-footer">
+                <span class="menu-footer-note">Sauvegarde automatique dans ce navigateur</span>
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <button type="button" class="text-link" id="export-txt-btn">Exporter (.txt)</button>
+                  <button type="button" class="text-link danger" id="open-reset-btn">Réinitialiser</button>
+                </div>
+              </footer>
+            </section>
+          `;
+        }
+
+        function viewHead(kicker, title, desc) {
+          return `
+            <div class="view-head">
+              <div class="view-head-main">
+                <p class="view-kicker">${esc(kicker)}</p>
+                <h1 class="view-title">${esc(title)}</h1>
+              </div>
+              <p class="view-desc">${esc(desc)}</p>
+            </div>
+          `;
+        }
+
+        function renderRetro() {
+          const idx = state.retro.monthIndex;
+          const nextMonth = idx < 11 ? MONTHS[idx + 1] : null;
+          const subject = timer.intermission && nextMonth ? `Préparez ${nextMonth}` : MONTHS[idx];
+          const sub = timer.intermission
+            ? 'Nouvelle feuille · démarrage automatique'
+            : `Mois ${idx + 1} sur 12 · 1 min 45 par dessin`;
+
+          return `
+            <section class="fade-in">
+              ${viewHead('I · 1 min 45 × 12', 'Rétrospective dessinée', 'Un dessin par mois en enchaînement automatique. Pause et restart disponibles à tout instant.')}
+
+              <div class="activity-layout">
+                <div class="activity-col-main">
+                  <div class="panel">
+                    ${ringMarkup(subject, sub)}
+                    <div class="btn-row" style="margin-top: 4px;">
+                      <button type="button" class="btn btn-ghost" id="retro-reset-all" style="font-size:0.86rem;">Tout reprendre à Janvier</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="activity-col-side">
+                  ${guideMarkup('retro')}
+                  <div class="panel">
+                    <h3 class="panel-title" style="margin-bottom: 12px;">Navigation des 12 mois</h3>
+                    <div class="months-strip" role="tablist" aria-label="Choisir un mois">
+                      ${MONTHS.map((m, i) => {
+                        const active = i === idx;
+                        const done = state.retro.completedMonths.includes(i);
+                        return `<button type="button" class="month-pill${active ? ' is-active' : ''}${done ? ' is-done' : ''}" data-month="${i}">${m}</button>`;
+                      }).join('')}
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              ${viewFooter('retro')}
+            </section>
+          `;
+        }
+
+        function renderQuestions() {
+          const dCount = state.questions.deborah.filter(Boolean).length;
+          const jCount = state.questions.julien.filter(Boolean).length;
+
+          return `
+            <section class="fade-in">
+              ${viewHead('II · 5 minutes', 'Questions Oui / Non', 'Préparez 5 questions fermées sur papier, puis touchez les numéros au fur et à mesure.')}
+
+              <div class="activity-layout">
+                <div class="activity-col-main">
+                  <div class="panel">
+                    ${ringMarkup('Temps de réflexion', '5 minutes pour préparer 5 questions')}
+                  </div>
+                </div>
+                <div class="activity-col-side">
+                  ${guideMarkup('questions')}
+                  <div class="panel">
+                    <div class="two-cols">
+                      <div>
+                        <h3 class="check-group-title">
+                          <span>Déborah</span>
+                          <span class="check-group-count tabular">${dCount} / 5 posées</span>
+                        </h3>
+                        <div class="num-track-row" role="group" aria-label="Questions posées par Déborah">
+                          ${state.questions.deborah
+                            .map(
+                              (asked, i) => `
+                              <button type="button" class="num-track-btn${asked ? ' is-active' : ''}" data-qbtn="deborah:${i}" aria-pressed="${asked ? 'true' : 'false'}">
+                                ${asked ? '✓' : i + 1}
+                              </button>
+                            `
+                            )
+                            .join('')}
+                        </div>
+                      </div>
+                      <div>
+                        <h3 class="check-group-title">
+                          <span>Julien</span>
+                          <span class="check-group-count tabular">${jCount} / 5 posées</span>
+                        </h3>
+                        <div class="num-track-row" role="group" aria-label="Questions posées par Julien">
+                          ${state.questions.julien
+                            .map(
+                              (asked, i) => `
+                              <button type="button" class="num-track-btn${asked ? ' is-active' : ''}" data-qbtn="julien:${i}" aria-pressed="${asked ? 'true' : 'false'}">
+                                ${asked ? '✓' : i + 1}
+                              </button>
+                            `
+                            )
+                            .join('')}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              ${viewFooter('questions')}
+            </section>
+          `;
+        }
+
+        function renderObjectifsPerso() {
+          const s = state.objectifsPerso.shared;
+          return `
+            <section class="fade-in">
+              ${viewHead('III · 5 minutes', 'Objectifs personnels', 'Cinq minutes pour noter vos objectifs personnels sur papier, puis les partager à voix haute.')}
+
+              <div class="activity-layout">
+                <div class="activity-col-main">
+                  <div class="panel">
+                    ${ringMarkup('Temps d’écriture', 'Vos objectifs personnels sur papier · 5 min')}
+                  </div>
+                </div>
+                <div class="activity-col-side">
+                  ${guideMarkup('objectifsPerso')}
+                  <div class="panel">
+                    <h3 class="panel-title" style="margin-bottom: 12px;">Mise en commun</h3>
+                    <div class="step-btn-grid">
+                      <button type="button" class="phase-btn${s.deborah ? ' is-active' : ''}" data-objp-btn="deborah" aria-pressed="${s.deborah ? 'true' : 'false'}">
+                        <span>Objectifs personnels de Déborah</span>
+                        <span class="phase-btn-state">${s.deborah ? 'Partagé ✓' : 'À partager'}</span>
+                      </button>
+                      <button type="button" class="phase-btn${s.julien ? ' is-active' : ''}" data-objp-btn="julien" aria-pressed="${s.julien ? 'true' : 'false'}">
+                        <span>Objectifs personnels de Julien</span>
+                        <span class="phase-btn-state">${s.julien ? 'Partagé ✓' : 'À partager'}</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              ${viewFooter('objectifsPerso')}
+            </section>
+          `;
+        }
+
+        function renderObjectifsCouple() {
+          const s = state.objectifsCouple.shared;
+          return `
+            <section class="fade-in">
+              ${viewHead('IV · 5 minutes', 'Objectifs de couple', 'Cinq minutes pour imaginer vos envies à deux sur papier, avant de choisir vos projets communs.')}
+
+              <div class="activity-layout">
+                <div class="activity-col-main">
+                  <div class="panel">
+                    ${ringMarkup('Temps d’écriture', 'Vos idées pour le couple sur papier · 5 min')}
+                  </div>
+                </div>
+                <div class="activity-col-side">
+                  ${guideMarkup('objectifsCouple')}
+                  <div class="panel">
+                    <h3 class="panel-title" style="margin-bottom: 12px;">Mise en commun</h3>
+                    <div class="step-btn-grid">
+                      <button type="button" class="phase-btn${s.deborah ? ' is-active' : ''}" data-objc-btn="deborah" aria-pressed="${s.deborah ? 'true' : 'false'}">
+                        <span>Idées proposées par Déborah</span>
+                        <span class="phase-btn-state">${s.deborah ? 'Partagé ✓' : 'À partager'}</span>
+                      </button>
+                      <button type="button" class="phase-btn${s.julien ? ' is-active' : ''}" data-objc-btn="julien" aria-pressed="${s.julien ? 'true' : 'false'}">
+                        <span>Idées proposées par Julien</span>
+                        <span class="phase-btn-state">${s.julien ? 'Partagé ✓' : 'À partager'}</span>
+                      </button>
+                      <button type="button" class="phase-btn${s.commun ? ' is-active' : ''}" data-objc-btn="commun" aria-pressed="${s.commun ? 'true' : 'false'}">
+                        <span>Objectifs communs retenus</span>
+                        <span class="phase-btn-state">${s.commun ? 'Validé ✓' : 'À choisir'}</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              ${viewFooter('objectifsCouple')}
+            </section>
+          `;
+        }
+
+        function renderMercis() {
+          const drawn = state.mercis.drawn;
+          const reader = state.mercis.nextReader;
+
+          return `
+            <section class="fade-in">
+              ${viewHead('V · 5 papiers chacun', 'Le bocal des « Mercis »', 'Un moment doux pour relire à voix haute dix attentions précises de votre année.')}
+
+              <div class="activity-layout">
+                <div class="activity-col-main">
+                  <div class="panel">
+                    ${ringMarkup('Temps d’écriture', 'Facultatif · 5 minutes pour les 5 papiers')}
+                  </div>
+                </div>
+                <div class="activity-col-side">
+                  ${guideMarkup('mercis')}
+                  <div class="panel">
+                    <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;">
+                      <h3 class="panel-title">Tirage au sort</h3>
+                      <span class="check-group-count tabular">${drawn} / 10 lus</span>
+                    </div>
+
+                    <div class="draw-spotlight" style="padding:16px 14px;margin:12px 0 14px;">
+                      <p class="draw-sub">${reader ? 'À lire maintenant' : 'Prêt pour le prochain papier'}</p>
+                      <p class="draw-name">${reader ? esc(reader) : 'Déborah ou Julien'}</p>
+                    </div>
+
+                    <div class="btn-row">
+                      <button type="button" class="btn btn-gold" id="merci-draw-btn" ${drawn >= 10 ? 'disabled' : ''}>
+                        ${drawn >= 10 ? 'Les 10 papiers sont lus' : 'Tirer le prochain lecteur'}
+                      </button>
+                      <button type="button" class="btn btn-outline" id="merci-plus-btn" ${drawn >= 10 ? 'disabled' : ''}>+1 lu</button>
+                      <button type="button" class="btn btn-ghost" id="merci-reset-btn">Remettre à 0</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              ${viewFooter('mercis')}
+            </section>
+          `;
+        }
+
+        function renderToiles() {
+          const cur = state.toiles.currentRotation;
+          const total = state.toiles.totalRotations;
+          const dur = state.toiles.durationMin;
+          const subject = timer.intermission
+            ? 'Échangez vos toiles'
+            : `Rotation ${Math.min(cur + 1, total)} sur ${total}`;
+          const sub = timer.intermission
+            ? 'Passez votre toile à l’autre · démarrage automatique'
+            : `${dur} min par rotation`;
+
+          return `
+            <section class="fade-in">
+              ${viewHead('VI · À quatre mains', 'Échange de toiles', 'Peignez ou dessinez par courtes rotations en échangeant vos toiles à chaque carillon.')}
+
+              <div class="activity-layout">
+                <div class="activity-col-main">
+                  <div class="panel">
+                    <div class="rot-dots" style="margin-bottom: 10px;" aria-hidden="true">
+                      ${Array.from({ length: total }, (_, i) => {
+                        const cls = timer.finished || i < cur ? 'is-done' : i === cur ? 'is-active' : '';
+                        return `<span class="rot-dot ${cls}"></span>`;
+                      }).join('')}
+                    </div>
+                    ${ringMarkup(subject, sub)}
+                    <div class="btn-row" style="margin-top:4px;">
+                      <button type="button" class="btn btn-ghost" id="toile-reset-all" style="font-size:0.86rem;">Revenir à la rotation 1</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="activity-col-side">
+                  <div class="panel">
+                    <h3 class="panel-title" style="margin-bottom: 14px;">Réglages de la session</h3>
+                    <div style="display:flex;flex-wrap:wrap;gap:12px;">
+                      <div class="segmented" role="group" aria-label="Durée par rotation">
+                        <button type="button" class="seg-item${dur === 2 ? ' is-active' : ''}" data-toile-dur="2">2 min / rotation</button>
+                        <button type="button" class="seg-item${dur === 5 ? ' is-active' : ''}" data-toile-dur="5">5 min / rotation</button>
+                      </div>
+                      <div class="segmented" role="group" aria-label="Nombre de rotations">
+                        <button type="button" class="seg-item${total === 3 ? ' is-active' : ''}" data-toile-rot="3">3 rotations</button>
+                        <button type="button" class="seg-item${total === 4 ? ' is-active' : ''}" data-toile-rot="4">4 rotations</button>
+                      </div>
+                    </div>
+                  </div>
+                  ${guideMarkup('toiles')}
+                </div>
+              </div>
+
+              ${viewFooter('toiles')}
+            </section>
+          `;
+        }
+
+        function renderTop3() {
+          const cats = [
+            { key: 'moments', title: '3 moments préférés', sub: 'Ceux qui résument le mieux votre année.' },
+            { key: 'fousRires', title: '3 fous rires', sub: 'Les scènes improbables et détails anodins.' },
+            { key: 'fiertes', title: '3 fiertés personnelles', sub: 'Ce que chacun est heureux d’avoir accompli.' }
+          ];
+
+          return `
+            <section class="fade-in">
+              ${viewHead('VII · 4 minutes', 'Le Top 3 « Incontournables »', 'Quatre minutes pour noter vos réponses sur papier, puis découvrez quel détail a marqué l’autre.')}
+
+              <div class="activity-layout">
+                <div class="activity-col-main">
+                  <div class="panel">
+                    ${ringMarkup('Temps d’écriture', '4 minutes pour noter vos 3 Tops')}
+                  </div>
+                </div>
+                <div class="activity-col-side">
+                  ${guideMarkup('top3')}
+                  ${cats
+                    .map((c) => {
+                      const row = state.top3[c.key];
+                      return `
+                        <div class="panel">
+                          <h3 class="panel-title">${esc(c.title)}</h3>
+                          <p class="panel-sub" style="margin-bottom: 12px;">${esc(c.sub)}</p>
+                          <div class="step-btn-pair">
+                            <button type="button" class="phase-btn${row.deborah ? ' is-active' : ''}" data-top3="${c.key}:deborah" aria-pressed="${row.deborah ? 'true' : 'false'}">
+                              <span>Déborah</span>
+                              <span class="phase-btn-state">${row.deborah ? 'Fait ✓' : 'À dire'}</span>
+                            </button>
+                            <button type="button" class="phase-btn${row.julien ? ' is-active' : ''}" data-top3="${c.key}:julien" aria-pressed="${row.julien ? 'true' : 'false'}">
+                              <span>Julien</span>
+                              <span class="phase-btn-state">${row.julien ? 'Fait ✓' : 'À dire'}</span>
+                            </button>
+                          </div>
+                        </div>
+                      `;
+                    })
+                    .join('')}
+                </div>
+              </div>
+
+              ${viewFooter('top3')}
+            </section>
+          `;
+        }
+
+        function renderPremieres() {
+          const p = state.premieres;
+          return `
+            <section class="fade-in">
+              ${viewHead('VIII · Engagement', 'Liste des premières fois', 'Écrivez 3 premières fois par personne sur papier, puis choisissez-en au moins 3 à vivre.')}
+
+              <div class="activity-layout">
+                <div class="activity-col-main">
+                  <div class="panel">
+                    ${ringMarkup('Temps d’écriture', 'Facultatif · 5 min pour 3 idées chacun')}
+                  </div>
+                </div>
+                <div class="activity-col-side">
+                  ${guideMarkup('premieres')}
+                  <div class="panel">
+                    <div class="inspo-row">
+                      <span>Un sport</span>
+                      <span aria-hidden="true">·</span>
+                      <span>Un plat à cuisiner</span>
+                      <span aria-hidden="true">·</span>
+                      <span>Un lieu proche à visiter</span>
+                    </div>
+                    <div class="step-btn-grid">
+                      <button type="button" class="phase-btn${p.deborahReady ? ' is-active' : ''}" data-first-btn="deborahReady" aria-pressed="${p.deborahReady ? 'true' : 'false'}">
+                        <span>Déborah — 3 idées écrites sur papier</span>
+                        <span class="phase-btn-state">${p.deborahReady ? 'Prêt ✓' : 'En cours'}</span>
+                      </button>
+                      <button type="button" class="phase-btn${p.julienReady ? ' is-active' : ''}" data-first-btn="julienReady" aria-pressed="${p.julienReady ? 'true' : 'false'}">
+                        <span>Julien — 3 idées écrites sur papier</span>
+                        <span class="phase-btn-state">${p.julienReady ? 'Prêt ✓' : 'En cours'}</span>
+                      </button>
+                      <button type="button" class="phase-btn${p.engaged ? ' is-active' : ''}" data-first-btn="engaged" aria-pressed="${p.engaged ? 'true' : 'false'}">
+                        <span>Engagement : en vivre au moins 3 dans l’année</span>
+                        <span class="phase-btn-state">${p.engaged ? 'Promis ✓' : 'À valider'}</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              ${viewFooter('premieres')}
+            </section>
+          `;
+        }
+
+        function renderEtsi() {
+          const e = state.etsi;
+          const r = ETSI_ROUNDS[e.roundIndex] || ETSI_ROUNDS[0];
+          const catObj = e.categoryId ? ETSI_CATEGORIES.find((c) => c.id === e.categoryId) : null;
+          const isLast = e.roundIndex >= ETSI_ROUNDS.length - 1;
+          const subject = 'Imagination en parallèle';
+          const sub = `${r.title} sur 2 · 4 min`;
+
+          return `
+            <section class="fade-in">
+              ${viewHead('IX · 2 manches · 4 min', 'Le « Et si… » rétroactif', 'Tirez une catégorie, imaginez chacun votre version en parallèle pendant 4 min, puis racontez à tour de rôle.')}
+
+              <div class="panel" style="margin-bottom: 16px;">
+                <div class="etsi-draw-bar">
+                  <div class="etsi-draw-box is-top" id="etsi-draw-box" aria-live="polite">
+                    <p class="etsi-draw-kicker" id="etsi-draw-kicker">${catObj ? 'SCÉNARIO TIRÉ' : 'ÉTAPE 1 · TIRAGE DU SCÉNARIO'}</p>
+                    <p class="etsi-draw-title" id="etsi-draw-title">${catObj ? esc(catObj.label) : 'Appuyez pour tirer une catégorie'}</p>
+                    <p class="etsi-draw-hint" id="etsi-draw-hint">${catObj ? esc(catObj.hint) : 'Fun, catastrophe, dispute, sexe, nouvelles rencontres, visages connus…'}</p>
+                  </div>
+                  <div style="display:flex;flex-direction:column;gap:8px;align-items:stretch;">
+                    <button type="button" class="btn btn-gold" id="etsi-draw-btn" style="min-height:48px;padding:0 22px;font-size:0.9rem;white-space:nowrap;">
+                      ${catObj ? 'Relancer le tirage' : 'Tirer une catégorie'}
+                    </button>
+                  </div>
+                </div>
+
+                <div class="etsi-cats-row" role="group" aria-label="Catégories disponibles">
+                  ${ETSI_CATEGORIES.map((c) => {
+                    const isActive = c.id === e.categoryId;
+                    const isUsed = e.usedCategories.includes(c.id);
+                    return `
+                      <button
+                        type="button"
+                        class="etsi-cat-btn${isActive ? ' is-active' : ''}${isUsed ? ' is-used' : ''}"
+                        data-etsi-cat="${c.id}"
+                        title="${esc(c.label)}"
+                      >${esc(c.short)}</button>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+
+              <div class="activity-layout">
+                <div class="activity-col-main">
+                  <div class="panel">
+                    <div class="etsi-rounds-grid" role="group" aria-label="Choisir une manche">
+                      ${ETSI_ROUNDS.map((rd, i) => {
+                        const active = i === e.roundIndex;
+                        const done = e.completedRounds.includes(i);
+                        return `
+                          <button type="button" class="etsi-round-btn${active ? ' is-active' : ''}${done ? ' is-done' : ''}" data-etsi-round="${i}">
+                            <span class="etsi-round-top">
+                              <span>${esc(rd.title)}</span>
+                              <span aria-hidden="true">${done && !active ? '✓' : active ? '●' : ''}</span>
+                            </span>
+                            <span class="etsi-round-sub">${esc(rd.sub)}</span>
+                          </button>
+                        `;
+                      }).join('')}
+                    </div>
+
+                    ${ringMarkup(subject, sub)}
+
+                    <div class="btn-row" style="margin-top:4px;">
+                      <button type="button" class="btn btn-outline" id="etsi-next-btn">
+                        ${isLast ? 'Terminer & reprendre à la 1' : 'Passer à la manche 2 →'}
+                      </button>
+                      <button type="button" class="btn btn-ghost" id="etsi-reset-btn" style="font-size:0.86rem;">Tout reprendre</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="activity-col-side">
+                  <div class="panel">
+                    <h3 class="panel-title" style="margin-bottom: 4px;">Ensuite · Chacun raconte son scénario</h3>
+                    <p class="panel-sub" style="margin-bottom: 12px;">Une fois les 4 minutes écoulées, présentez chacun votre version à tour de rôle.</p>
+                    <div class="step-btn-pair">
+                      <button type="button" class="phase-btn${e.shared.deborah ? ' is-active' : ''}" data-etsi-share="deborah" aria-pressed="${e.shared.deborah ? 'true' : 'false'}">
+                        <span>Déborah</span>
+                        <span class="phase-btn-state">${e.shared.deborah ? 'Raconté ✓' : 'À raconter'}</span>
+                      </button>
+                      <button type="button" class="phase-btn${e.shared.julien ? ' is-active' : ''}" data-etsi-share="julien" aria-pressed="${e.shared.julien ? 'true' : 'false'}">
+                        <span>Julien</span>
+                        <span class="phase-btn-state">${e.shared.julien ? 'Raconté ✓' : 'À raconter'}</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  ${guideMarkup('etsi')}
+                </div>
+              </div>
+
+              ${viewFooter('etsi')}
+            </section>
+          `;
+        }
+
+        /* ===================================================================
+           Export simple (.txt)
+           =================================================================== */
+        function exportTxt() {
+          const lines = [
+            'SOIRÉE DU 31 — DÉBORAH & JULIEN',
+            '========================================',
+            `Date : ${new Date().toLocaleDateString('fr-FR')}`,
+            '',
+            'ACTIVITÉS VÉCUES',
+            '----------------------------------------'
+          ];
+          ACTIVITIES.forEach((a) => {
+            lines.push(`${state.done[a.id] ? '[x]' : '[ ]'} ${a.title}`);
+          });
+          lines.push('');
+
+          const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `soiree-du-31-deborah-julien-${new Date().getFullYear()}.txt`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+          toast('Récapitulatif exporté (.txt).');
+        }
+
+        /* ===================================================================
+           Navigation & rendu principal
+           =================================================================== */
+        const shellEl = document.getElementById('shell');
+        const viewEl = document.getElementById('view');
+        const topbarLeft = document.getElementById('topbar-left');
+
+        function updateHeader() {
+          if (state.view === 'menu') {
+            topbarLeft.innerHTML = `<button type="button" class="brand" data-go="menu">Déborah & Julien</button>`;
+          } else {
+            topbarLeft.innerHTML = `
+              <button type="button" class="back-btn" data-go="menu">
+                <span aria-hidden="true">←</span>
+                <span>Menu</span>
+              </button>
+            `;
+          }
+          topbarLeft.querySelectorAll('[data-go]').forEach((el) => {
+            el.addEventListener('click', () => navigate(el.getAttribute('data-go')));
+          });
+
+          const soundBtn = document.getElementById('sound-toggle');
+          const soundIcon = document.getElementById('sound-icon');
+          const soundText = document.getElementById('sound-text');
+          soundBtn.classList.toggle('is-muted', state.muted);
+          soundBtn.setAttribute('aria-pressed', state.muted ? 'true' : 'false');
+          soundIcon.innerHTML = soundIconSvg(state.muted);
+          soundText.textContent = state.muted ? 'Coupé' : 'Son';
+        }
+
+        function navigate(target) {
+          stopInterval();
+          state.view = target;
+          if (target === 'retro') initTimer('retro', 105);
+          else if (target === 'questions') initTimer('questions', 300);
+          else if (target === 'objectifsPerso') initTimer('objectifsPerso', 300);
+          else if (target === 'objectifsCouple') initTimer('objectifsCouple', 300);
+          else if (target === 'mercis') initTimer('mercis', 300);
+          else if (target === 'top3') initTimer('top3', 240);
+          else if (target === 'premieres') initTimer('premieres', 300);
+          else if (target === 'toiles') initTimer('toiles', state.toiles.durationMin * 60);
+          else if (target === 'etsi') initTimer('etsi', 240);
+          else timer.key = null;
+
+          save();
+          render();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderViewContent() {
+          switch (state.view) {
+            case 'retro': viewEl.innerHTML = renderRetro(); break;
+            case 'questions': viewEl.innerHTML = renderQuestions(); break;
+            case 'objectifsPerso': viewEl.innerHTML = renderObjectifsPerso(); break;
+            case 'objectifsCouple': viewEl.innerHTML = renderObjectifsCouple(); break;
+            case 'mercis': viewEl.innerHTML = renderMercis(); break;
+            case 'toiles': viewEl.innerHTML = renderToiles(); break;
+            case 'top3': viewEl.innerHTML = renderTop3(); break;
+            case 'premieres': viewEl.innerHTML = renderPremieres(); break;
+            case 'etsi': viewEl.innerHTML = renderEtsi(); break;
+            default: viewEl.innerHTML = renderMenu();
+          }
+          bindEvents();
+        }
+
+        function render() {
+          shellEl.classList.toggle('is-focused', state.view !== 'menu');
+          updateHeader();
+          renderViewContent();
+        }
+
+        function bindEvents() {
+          viewEl.querySelectorAll('[data-go]').forEach((el) => {
+            el.addEventListener('click', () => navigate(el.getAttribute('data-go')));
+          });
+
+          const toggleBtn = document.getElementById('timer-toggle-btn');
+          if (toggleBtn) toggleBtn.addEventListener('click', toggleTimer);
+          const restartBtn = document.getElementById('timer-restart-btn');
+          if (restartBtn) restartBtn.addEventListener('click', restartTimer);
+
+          const markDoneBtn = document.getElementById('mark-done-btn');
+          if (markDoneBtn) {
+            markDoneBtn.addEventListener('click', () => {
+              state.done[state.view] = !state.done[state.view];
+              save();
+              renderViewContent();
+              if (state.done[state.view]) chimeSoft();
+            });
+          }
+
+          /* Menu */
+          const expBtn = document.getElementById('export-txt-btn');
+          if (expBtn) expBtn.addEventListener('click', exportTxt);
+          const resetBtn = document.getElementById('open-reset-btn');
+          if (resetBtn) {
+            resetBtn.addEventListener('click', () => {
+              document.getElementById('reset-modal').removeAttribute('hidden');
+            });
+          }
+
+          /* Rétrospective */
+          viewEl.querySelectorAll('[data-month]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              stopInterval();
+              timer.intermission = false;
+              timer.finished = false;
+              timer.total = 105;
+              timer.remaining = 105;
+              state.retro.monthIndex = Number(btn.getAttribute('data-month'));
+              save();
+              renderViewContent();
+            });
+          });
+          const retroResetAll = document.getElementById('retro-reset-all');
+          if (retroResetAll) {
+            retroResetAll.addEventListener('click', () => {
+              stopInterval();
+              state.retro.monthIndex = 0;
+              state.retro.completedMonths = [];
+              timer.intermission = false;
+              timer.finished = false;
+              timer.total = 105;
+              timer.remaining = 105;
+              save();
+              renderViewContent();
+              toast('Rétrospective replacée à Janvier.');
+            });
+          }
+
+          /* Questions Oui / Non (boutons tactiles sans case à cocher) */
+          viewEl.querySelectorAll('[data-qbtn]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const [who, i] = btn.getAttribute('data-qbtn').split(':');
+              const idx = Number(i);
+              state.questions[who][idx] = !state.questions[who][idx];
+              save();
+              renderViewContent();
+            });
+          });
+
+          /* Objectifs personnels & de couple (boutons d'étape sans case à cocher ni saisie) */
+          viewEl.querySelectorAll('[data-objp-btn]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const k = btn.getAttribute('data-objp-btn');
+              state.objectifsPerso.shared[k] = !state.objectifsPerso.shared[k];
+              save();
+              renderViewContent();
+            });
+          });
+          viewEl.querySelectorAll('[data-objc-btn]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const k = btn.getAttribute('data-objc-btn');
+              state.objectifsCouple.shared[k] = !state.objectifsCouple.shared[k];
+              save();
+              renderViewContent();
+            });
+          });
+
+          /* Bocal des Mercis */
+          const merciDraw = document.getElementById('merci-draw-btn');
+          if (merciDraw) {
+            merciDraw.addEventListener('click', () => {
+              if (state.mercis.drawn >= 10) return;
+              // Alternance équilibrée avec un soupçon de hasard au premier tirage
+              const pick = !state.mercis.lastReader
+                ? (Math.random() < 0.5 ? 'Déborah' : 'Julien')
+                : state.mercis.lastReader === 'Déborah'
+                  ? 'Julien'
+                  : 'Déborah';
+              state.mercis.nextReader = pick;
+              state.mercis.lastReader = pick;
+              state.mercis.drawn += 1;
+              chimeSoft();
+              save();
+              renderViewContent();
+            });
+          }
+          const merciPlus = document.getElementById('merci-plus-btn');
+          if (merciPlus) {
+            merciPlus.addEventListener('click', () => {
+              if (state.mercis.drawn < 10) {
+                state.mercis.drawn += 1;
+                save();
+                renderViewContent();
+              }
+            });
+          }
+          const merciReset = document.getElementById('merci-reset-btn');
+          if (merciReset) {
+            merciReset.addEventListener('click', () => {
+              state.mercis.drawn = 0;
+              state.mercis.nextReader = null;
+              state.mercis.lastReader = null;
+              save();
+              renderViewContent();
+            });
+          }
+
+          /* Échange de toiles */
+          viewEl.querySelectorAll('[data-toile-dur]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              stopInterval();
+              state.toiles.durationMin = Number(btn.getAttribute('data-toile-dur'));
+              timer.intermission = false;
+              timer.finished = false;
+              timer.total = state.toiles.durationMin * 60;
+              timer.remaining = state.toiles.durationMin * 60;
+              save();
+              renderViewContent();
+            });
+          });
+          viewEl.querySelectorAll('[data-toile-rot]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              stopInterval();
+              state.toiles.totalRotations = Number(btn.getAttribute('data-toile-rot'));
+              if (state.toiles.currentRotation >= state.toiles.totalRotations) {
+                state.toiles.currentRotation = 0;
+              }
+              timer.intermission = false;
+              timer.finished = false;
+              timer.total = state.toiles.durationMin * 60;
+              timer.remaining = state.toiles.durationMin * 60;
+              save();
+              renderViewContent();
+            });
+          });
+          const toileReset = document.getElementById('toile-reset-all');
+          if (toileReset) {
+            toileReset.addEventListener('click', () => {
+              stopInterval();
+              state.toiles.currentRotation = 0;
+              timer.intermission = false;
+              timer.finished = false;
+              timer.total = state.toiles.durationMin * 60;
+              timer.remaining = state.toiles.durationMin * 60;
+              save();
+              renderViewContent();
+            });
+          }
+
+          /* Top 3 (boutons tactiles sans case à cocher) */
+          viewEl.querySelectorAll('[data-top3]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const [cat, who] = btn.getAttribute('data-top3').split(':');
+              state.top3[cat][who] = !state.top3[cat][who];
+              save();
+              renderViewContent();
+            });
+          });
+
+          /* Liste des premières fois (boutons sans saisie ni case à cocher) */
+          viewEl.querySelectorAll('[data-first-btn]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const key = btn.getAttribute('data-first-btn');
+              state.premieres[key] = !state.premieres[key];
+              if (state.premieres[key]) chimeSoft();
+              save();
+              renderViewContent();
+            });
+          });
+
+          /* Le « Et si… » rétroactif (2 manches de 4 min en parallèle + partage) */
+          viewEl.querySelectorAll('[data-etsi-round]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              state.etsi.roundIndex = Number(btn.getAttribute('data-etsi-round'));
+              state.etsi.categoryId = null;
+              state.etsi.shared = { deborah: false, julien: false };
+              initTimer('etsi', 240);
+              save();
+              renderViewContent();
+            });
+          });
+
+          viewEl.querySelectorAll('[data-etsi-share]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const who = btn.getAttribute('data-etsi-share');
+              state.etsi.shared[who] = !state.etsi.shared[who];
+              if (state.etsi.shared[who]) chimeSoft();
+              save();
+              renderViewContent();
+            });
+          });
+
+          const etsiNext = document.getElementById('etsi-next-btn');
+          if (etsiNext) {
+            etsiNext.addEventListener('click', () => {
+              const cur = state.etsi.roundIndex;
+              if (!state.etsi.completedRounds.includes(cur)) {
+                state.etsi.completedRounds.push(cur);
+              }
+              if (cur < ETSI_ROUNDS.length - 1) {
+                state.etsi.roundIndex = cur + 1;
+              } else {
+                state.etsi.roundIndex = 0;
+              }
+              state.etsi.categoryId = null;
+              state.etsi.shared = { deborah: false, julien: false };
+              initTimer('etsi', 240);
+              chimeSoft();
+              save();
+              renderViewContent();
+            });
+          }
+
+          const etsiReset = document.getElementById('etsi-reset-btn');
+          if (etsiReset) {
+            etsiReset.addEventListener('click', () => {
+              state.etsi.roundIndex = 0;
+              state.etsi.categoryId = null;
+              state.etsi.completedRounds = [];
+              state.etsi.usedCategories = [];
+              state.etsi.shared = { deborah: false, julien: false };
+              initTimer('etsi', 240);
+              save();
+              renderViewContent();
+              toast('Partie réinitialisée à la manche 1.');
+            });
+          }
+
+          viewEl.querySelectorAll('[data-etsi-cat]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const id = btn.getAttribute('data-etsi-cat');
+              state.etsi.categoryId = id;
+              if (!state.etsi.usedCategories.includes(id)) {
+                state.etsi.usedCategories.push(id);
+              }
+              chimeSoft();
+              save();
+              renderViewContent();
+            });
+          });
+
+          const etsiDraw = document.getElementById('etsi-draw-btn');
+          if (etsiDraw) {
+            etsiDraw.addEventListener('click', () => {
+              // Favoriser les catégories pas encore tirées
+              let pool = ETSI_CATEGORIES.filter((c) => !state.etsi.usedCategories.includes(c.id));
+              if (pool.length === 0) {
+                state.etsi.usedCategories = [];
+                pool = ETSI_CATEGORIES.filter((c) => c.id !== state.etsi.categoryId);
+              }
+              const picked = pool[Math.floor(Math.random() * pool.length)] || ETSI_CATEGORIES[0];
+
+              // Courte animation visuelle de tirage
+              const box = document.getElementById('etsi-draw-box');
+              const kickerEl = document.getElementById('etsi-draw-kicker');
+              const titleEl = document.getElementById('etsi-draw-title');
+              const hintEl = document.getElementById('etsi-draw-hint');
+
+              etsiDraw.disabled = true;
+              if (box) box.classList.add('is-shuffling');
+              if (kickerEl) kickerEl.textContent = 'TIRAGE EN COURS…';
+              if (hintEl) hintEl.textContent = '';
+
+              let ticks = 0;
+              const shuffleId = window.setInterval(() => {
+                if (state.view !== 'etsi') {
+                  window.clearInterval(shuffleId);
+                  return;
+                }
+                const randCat = ETSI_CATEGORIES[Math.floor(Math.random() * ETSI_CATEGORIES.length)];
+                if (titleEl) titleEl.textContent = randCat.label;
+                ticks += 1;
+                if (ticks >= 5) {
+                  window.clearInterval(shuffleId);
+                  state.etsi.categoryId = picked.id;
+                  if (!state.etsi.usedCategories.includes(picked.id)) {
+                    state.etsi.usedCategories.push(picked.id);
+                  }
+                  chimeSoft();
+                  save();
+                  renderViewContent();
+                }
+              }, 60);
+            });
+          }
+        }
+
+        /* ===================================================================
+           Écouteurs globaux
+           =================================================================== */
+        document.getElementById('sound-toggle').addEventListener('click', () => {
+          state.muted = !state.muted;
+          save();
+          updateHeader();
+          if (!state.muted) chimeSoft();
+        });
+
+        /* Bouton plein écran (idéal sur Xiaomi Pad 5 en paysage) */
+        const fsBtn = document.getElementById('fs-toggle');
+        const fsIcon = document.getElementById('fs-icon');
+        const fsText = document.getElementById('fs-text');
+
+        function fsIconSvg(isFs) {
+          if (isFs) {
+            return '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v4a2 2 0 0 1-2 2H3"/><path d="M15 3v4a2 2 0 0 0 2 2h4"/><path d="M9 21v-4a2 2 0 0 0-2-2H3"/><path d="M15 21v-4a2 2 0 0 1 2-2h4"/></svg>';
+          }
+          return '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V5a2 2 0 0 1 2-2h4"/><path d="M21 9V5a2 2 0 0 0-2-2h-4"/><path d="M3 15v4a2 2 0 0 0 2 2h4"/><path d="M21 15v4a2 2 0 0 1-2 2h-4"/></svg>';
+        }
+
+        function updateFsUi() {
+          const isFs = Boolean(document.fullscreenElement);
+          fsIcon.innerHTML = fsIconSvg(isFs);
+          fsText.textContent = isFs ? 'Quitter' : 'Plein écran';
+          fsBtn.setAttribute('title', isFs ? 'Quitter le plein écran' : 'Passer en plein écran');
+        }
+
+        if (document.fullscreenEnabled && fsBtn) {
+          fsBtn.removeAttribute('hidden');
+          updateFsUi();
+          fsBtn.addEventListener('click', () => {
+            if (!document.fullscreenElement) {
+              document.documentElement.requestFullscreen().catch(() => {});
+            } else {
+              document.exitFullscreen().catch(() => {});
+            }
+          });
+          document.addEventListener('fullscreenchange', updateFsUi);
+        }
+
+        const modal = document.getElementById('reset-modal');
+        document.getElementById('reset-cancel').addEventListener('click', () => modal.setAttribute('hidden', ''));
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) modal.setAttribute('hidden', '');
+        });
+        document.getElementById('reset-confirm').addEventListener('click', () => {
+          stopInterval();
+          try {
+            localStorage.removeItem(STORAGE_KEY);
+          } catch {
+            // ignoré
+          }
+          state = defaultState();
+          modal.setAttribute('hidden', '');
+          render();
+          toast('Soirée réinitialisée.');
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && !modal.hasAttribute('hidden')) {
+            modal.setAttribute('hidden', '');
+          }
+        });
+
+        /* Synchroniser le minuteur au chargement si rechargement sur une activité */
+        if (state.view === 'retro') initTimer('retro', 105);
+        else if (state.view === 'questions') initTimer('questions', 300);
+        else if (state.view === 'objectifsPerso') initTimer('objectifsPerso', 300);
+        else if (state.view === 'objectifsCouple') initTimer('objectifsCouple', 300);
+        else if (state.view === 'mercis') initTimer('mercis', 300);
+        else if (state.view === 'top3') initTimer('top3', 240);
+        else if (state.view === 'premieres') initTimer('premieres', 300);
+        else if (state.view === 'toiles') initTimer('toiles', state.toiles.durationMin * 60);
+        else if (state.view === 'etsi') initTimer('etsi', 240);
+
+        render();
+      })();
+    </script>
+  </body>
+</html>

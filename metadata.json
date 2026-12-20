@@ -1,0 +1,6 @@
+{
+  "name": "Soirée du 31 — À deux",
+  "description": "Application autonome pour piloter le déroulé d'une soirée du réveillon du 31 décembre en couple : minuteurs, jeux calibrés, scores en direct et capsule temporelle.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
